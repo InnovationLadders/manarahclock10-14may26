@@ -6,6 +6,7 @@
 - Primary users: mosque admins who upload/manage backgrounds; display screens run unattended in mosques.
 - Super-admin panel manages all mosque accounts: list, edit, delete mosque records and associated settings.
 - Offline resilience is critical: screens must keep showing backgrounds during internet outages.
+- No Ramadan-specific features exist currently; only the Hijri date displays the month name automatically. Ramadan features (imsak/suhour alerts, Ramadan mode toggle, decorations, tarawih times, countdown) discussed as potential additions — interest confirmed but scope undecided.
 
 ## Brand personality & voice
 
@@ -29,6 +30,7 @@
 - Local caching strategy (current, buggy): saves local copy only after successful online load — fails if internet drops before save completes.
 - Workaround attempted: two default backgrounds for stable display with/without internet — not fully implemented.
 - Background identity keyed by filename only; stale local copies persist when image content changes.
+- Tarawih times are not computable automatically — would need per-mosque manual entry if implemented.
 
 ## Open questions & assumptions
 
@@ -40,3 +42,4 @@
 - Do old background URLs still resolve, or were they deleted/expired?
 - Storage permissions — are upload rules correctly configured for mosque accounts?
 - Are default backgrounds registered for PWA/offline precaching so they load without internet?
+- Ramadan: which features matter most (imsak, tarawih, decor, countdown)? Auto-activate with Hijri month or manual toggle? Is tarawih time fixed or varying during the month?
