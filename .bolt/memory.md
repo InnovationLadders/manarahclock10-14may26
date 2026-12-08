@@ -20,13 +20,17 @@
 - Background card UI in settings; empty/broken cards shown as failure state.
 - Mosque account cards in admin panel show name, email, city, creation date; Edit/Delete buttons per card with confirmation dialog naming the mosque.
 - Admin UI used on phone and computer — responsive layout required.
-- Next-prayer highlighting (agreed direction): highlight the **next** prayer, not the current one — starts when the previous prayer's period ends (iqamah time + prayer-duration setting) and lasts until the highlighted prayer's own period ends, then rolls forward. Treatment: distinct color for name/adhan/iqamah plus light row background (portrait) / column highlight (landscape). Configurable highlight color in settings, with sensible default.
+- Next-prayer highlighting (finalized): highlight the **next** prayer, not the current one. Treatment: distinct color for name/adhan/iqamah plus light row background (portrait) / column highlight (landscape). Color+background only — user explicitly declined animated indicators.
+- Highlight color configurable in settings as a new entry in the existing colors list (e.g. "لون تمييز الصلاة التالية"), with a carefully chosen default that works on default backgrounds.
 - All prayers otherwise rendered identically (pre-gap baseline).
 
 ## Decisions, constraints & rationale
 
-- Highlight window rule: each prayer's period = iqamah time + configured prayer duration; next-prayer highlight starts at the previous period's end. Works via device time already used by the app, so it works online and offline.
-- Sunrise (الشروق) is not a prayer — whether it can ever be "next" is unresolved (see open questions).
+- Next-prayer highlight rules (user-confirmed): (1) sunrise (الشروق) is always skipped — never highlighted, calculation jumps to the next actual prayer; (2) highlight is color + background only, no animation; (3) highlight persists through the highlighted prayer's own period (practically moot since the screen switches to prayer/adhkar mode during it).
+- Highlight window rule: each prayer's period = its iqamah time + configured prayer duration; next-prayer highlight starts at the previous period's end. Uses device time already used by the app, so it works online and offline and respects saved time adjustments.
+- If no calculation is available (e.g., start of day before Fajr), the table renders normally without highlight — no visible error state.
+- Settings merge mechanism gives existing mosques the new highlight color default without losing any saved settings.
+- Change is scoped to the prayer-times strip only — no impact on time calculation, prayer/adhkar screens, ads, or backgrounds.
 - No special handling needed on "prayer in progress"/adhkar screens since the table isn't shown there.
 - Backend: Firebase Storage for background uploads; Supabase available as alternative (unconfirmed migration). Mosque data in Firebase currently.
 - Admin-only permissions enforced at database rule level for edit/delete.
@@ -39,7 +43,7 @@
 
 ## Open questions & assumptions
 
-- Next-prayer highlight details: is sunrise (الشروق) skipped so the next actual prayer is highlighted? Any animated indicator (pulsing dot) wanted, or color+background enough? Does highlight persist through the highlighted prayer's own period or switch off once its time enters (screen goes to prayer mode)?
+- Next-prayer highlight open details resolved; remaining assumption: highlight color default satisfies all mosques without per-mosque tuning beyond the settings option.
 - Keep Firebase or migrate to Supabase (storage and auth)?
 - Which settings can admin edit: name/location only, or also login email, password, display settings (madhab, backgrounds)?
 - Deletion: remove immediately or archive for restoration?
