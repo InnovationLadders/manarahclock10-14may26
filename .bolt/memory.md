@@ -20,11 +20,14 @@
 - Background card UI in settings; empty/broken cards shown as failure state.
 - Mosque account cards in admin panel show name, email, city, creation date; Edit/Delete buttons per card with confirmation dialog naming the mosque.
 - Admin UI used on phone and computer — responsive layout required.
-- All prayers currently rendered identically with no highlighting (agreed gap).
-- Planned: highlight the current prayer (from entry of its time until the next) via distinct color for name/adhan/iqamah, light background or side bar in portrait, similar treatment in landscape, optional small indicator (pulsing dot/arrow); settings option for a dedicated highlight color; sunrise exclusion under discussion.
+- Next-prayer highlighting (agreed direction): highlight the **next** prayer, not the current one — starts when the previous prayer's period ends (iqamah time + prayer-duration setting) and lasts until the highlighted prayer's own period ends, then rolls forward. Treatment: distinct color for name/adhan/iqamah plus light row background (portrait) / column highlight (landscape). Configurable highlight color in settings, with sensible default.
+- All prayers otherwise rendered identically (pre-gap baseline).
 
 ## Decisions, constraints & rationale
 
+- Highlight window rule: each prayer's period = iqamah time + configured prayer duration; next-prayer highlight starts at the previous period's end. Works via device time already used by the app, so it works online and offline.
+- Sunrise (الشروق) is not a prayer — whether it can ever be "next" is unresolved (see open questions).
+- No special handling needed on "prayer in progress"/adhkar screens since the table isn't shown there.
 - Backend: Firebase Storage for background uploads; Supabase available as alternative (unconfirmed migration). Mosque data in Firebase currently.
 - Admin-only permissions enforced at database rule level for edit/delete.
 - Changing mosque login (email/password) requires secure server-side step — cannot be done client-side.
@@ -32,12 +35,11 @@
 - Local caching (current, buggy): saves local copy only after successful online load — fails if internet drops before save.
 - Workaround: two default backgrounds for stable display with/without internet — not fully implemented.
 - Background identity keyed by filename only; stale local copies persist when image content changes.
-- Current-prayer detection will use device time already used by the app, so it works online and offline.
 - Tarawih times not computable automatically — would need per-mosque manual entry if implemented.
 
 ## Open questions & assumptions
 
-- Highlight style preference: color change only, row background, or animated indicator? Adjustable via settings or fixed automatic color? Should sunrise (الشروق) be highlighted or excluded?
+- Next-prayer highlight details: is sunrise (الشروق) skipped so the next actual prayer is highlighted? Any animated indicator (pulsing dot) wanted, or color+background enough? Does highlight persist through the highlighted prayer's own period or switch off once its time enters (screen goes to prayer mode)?
 - Keep Firebase or migrate to Supabase (storage and auth)?
 - Which settings can admin edit: name/location only, or also login email, password, display settings (madhab, backgrounds)?
 - Deletion: remove immediately or archive for restoration?
