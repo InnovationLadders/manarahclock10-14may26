@@ -37,6 +37,7 @@ export interface FontColors {
   duasText: string;
   announcementsTitle: string;
   announcementsText: string;
+  nextPrayerHighlight: string;
 }
 
 export interface Settings {
@@ -174,6 +175,10 @@ export interface NextPrayer {
   time: Date;
   iqamahTime: Date;
   isIqamah: boolean;
+}
+
+export interface NextPrayerHighlightInfo {
+  name: string;
 }
 
 export const SAUDI_CITIES = [

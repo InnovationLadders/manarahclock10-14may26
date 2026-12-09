@@ -62,6 +62,7 @@ const LayoutColorSettings: React.FC<LayoutColorSettingsProps> = ({
     { key: 'prayerNamesBar', name: 'أسماء الصلوات في الشريط', category: 'prayers' },
     { key: 'adhanTimes', name: 'أوقات الأذان', category: 'prayers' },
     { key: 'iqamahTimes', name: 'أوقات الإقامة', category: 'prayers' },
+    { key: 'nextPrayerHighlight', name: 'لون تمييز الصلاة التالية', category: 'prayers' },
     { key: 'duasTitle', name: 'عنوان الأدعية', category: 'content' },
     { key: 'duasText', name: 'نص الأدعية', category: 'content' },
     { key: 'announcementsTitle', name: 'عنوان الإعلانات', category: 'content' },

@@ -193,6 +193,36 @@ export const getNextPrayer = (prayerTimes: PrayerTimes, settings: Settings, isFr
   };
 };
 
+export const getNextPrayerHighlight = (prayerTimes: PrayerTimes, settings: Settings, isFriday: boolean = false): string | null => {
+  const now = getCorrectedTime();
+  const prayers = [
+    { name: 'الفجر', time: prayerTimes.fajr, delay: settings.iqamahDelays.fajr, duration: settings.prayerDuration.fajr },
+    { name: 'الشروق', time: prayerTimes.sunrise, delay: settings.iqamahDelays.sunrise, duration: settings.prayerDuration.sunrise },
+    { name: isFriday ? 'الجمعة' : 'الظهر', time: prayerTimes.dhuhr, delay: settings.iqamahDelays.dhuhr, duration: settings.prayerDuration.dhuhr },
+    { name: 'العصر', time: prayerTimes.asr, delay: settings.iqamahDelays.asr, duration: settings.prayerDuration.asr },
+    { name: 'المغرب', time: prayerTimes.maghrib, delay: settings.iqamahDelays.maghrib, duration: settings.prayerDuration.maghrib },
+    { name: 'العشاء', time: prayerTimes.isha, delay: settings.iqamahDelays.isha, duration: settings.prayerDuration.isha }
+  ];
+
+  const withPeriodEnd = prayers.map(prayer => ({
+    ...prayer,
+    iqamahTime: new Date(prayer.time.getTime() + prayer.delay * 60000),
+    periodEnd: new Date(prayer.time.getTime() + (prayer.delay + prayer.duration) * 60000)
+  }));
+
+  // الشروق ليست صلاة: تُتخطى دائماً عند اختيار الصلاة المميزة
+  const highlightable = withPeriodEnd.filter(p => p.name !== 'الشروق');
+
+  // الصلاة المميزة هي أول صلاة فعلية لم تنتهِ فترتها بعد
+  for (const prayer of highlightable) {
+    if (prayer.periodEnd > now) {
+      return prayer.name;
+    }
+  }
+
+  return null;
+};
+
 export const formatTime = (date: Date, timezone?: string): string => {
   const options: Intl.DateTimeFormatOptions = {
     hour: '2-digit',

@@ -99,7 +99,8 @@ export const DEFAULT_SETTINGS: Settings = {
     duasTitle: '#ffffff',
     duasText: '#ffffff',
     announcementsTitle: '#ffffff',
-    announcementsText: '#ffffff'
+    announcementsText: '#ffffff',
+    nextPrayerHighlight: '#ffd54f'
   },
   layout: {
     mosqueName: {

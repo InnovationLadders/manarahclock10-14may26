@@ -1,6 +1,14 @@
 import React from 'react';
 import { PrayerTimes, Settings } from '../types';
-import { formatTime } from '../utils/prayerCalculations';
+import { formatTime, getNextPrayerHighlight } from '../utils/prayerCalculations';
+
+const hexToRgba = (hex: string, alpha: number): string => {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return hex;
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+};
 
 interface PrayerTimesBarProps {
   prayerTimes: PrayerTimes;
@@ -19,6 +27,9 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
     { name: 'المغرب', time: prayerTimes.maghrib, delay: settings.iqamahDelays.maghrib },
     { name: 'العشاء', time: prayerTimes.isha, delay: settings.iqamahDelays.isha }
   ];
+
+  const highlightedName = getNextPrayerHighlight(prayerTimes, settings, isFriday);
+  const highlightColor = settings.colors.nextPrayerHighlight || '#ffd54f';
 
   if (isVerticalLayout) {
     return (
@@ -70,10 +81,14 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
           {/* صفوف الصلوات */}
           <div className="space-y-3 md:space-y-4 lg:space-y-6">
             {prayers.map((prayer) => {
-              const iqamahTime = new Date(prayer.time.getTime() + prayer.delay * 60000);
-              
-              return (
-                <div key={prayer.name} className="grid grid-cols-3 gap-x-8 md:gap-x-12 lg:gap-x-16 items-center">
+            const iqamahTime = new Date(prayer.time.getTime() + prayer.delay * 60000);
+            const isHighlighted = prayer.name === highlightedName;
+            const rowColor = isHighlighted ? highlightColor : settings.colors.prayerNamesBar;
+            const adhanColor = isHighlighted ? highlightColor : settings.colors.adhanTimes;
+            const iqamahColor = isHighlighted ? highlightColor : settings.colors.iqamahTimes;
+
+            return (
+              <div key={prayer.name} className="grid grid-cols-3 gap-x-8 md:gap-x-12 lg:gap-x-16 items-center rounded-lg px-3 py-1 -mx-3" style={isHighlighted ? { backgroundColor: hexToRgba(highlightColor, 0.15) } : undefined}>
                   {/* اسم الصلاة */}
                   <div className="text-right">
                     <h4 
@@ -82,7 +97,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                         fontFamily: `${settings.fontSettings.prayerNames.fontFamily}, serif`,
                   fontWeight: settings.fontSettings.prayerNames.fontWeight,
                         fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
-                        color: settings.colors.prayerNamesBar
+                        color: rowColor
                       }}
                     >
                       {prayer.name}
@@ -97,7 +112,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                         fontFamily: `${settings.fontSettings.prayerTimes.fontFamily}, sans-serif`,
                         fontWeight: settings.fontSettings.prayerTimes.fontWeight,
                         fontSize: 'clamp(1.2rem, 3vw, 2rem)',
-                        color: settings.colors.adhanTimes
+                        color: adhanColor
                       }}
                     >
                       {formatTime(prayer.time, settings.location.timezone)}
@@ -112,7 +127,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                         fontFamily: `${settings.fontSettings.prayerTimes.fontFamily}, sans-serif`,
                         fontWeight: settings.fontSettings.prayerTimes.fontWeight,
                         fontSize: 'clamp(1.2rem, 3vw, 2rem)',
-                        color: settings.colors.iqamahTimes
+                        color: iqamahColor
                       }}
                     >
                       {formatTime(iqamahTime, settings.location.timezone)}
@@ -134,9 +149,13 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
       }`}>
         {prayers.map((prayer) => {
           const iqamahTime = new Date(prayer.time.getTime() + prayer.delay * 60000);
-          
+          const isHighlighted = prayer.name === highlightedName;
+          const nameColor = isHighlighted ? highlightColor : settings.colors.prayerNamesBar;
+          const adhanColor = isHighlighted ? highlightColor : settings.colors.adhanTimes;
+          const iqamahColor = isHighlighted ? highlightColor : settings.colors.iqamahTimes;
+
           return (
-            <div key={prayer.name} className="text-center">
+            <div key={prayer.name} className="text-center rounded-lg" style={isHighlighted ? { backgroundColor: hexToRgba(highlightColor, 0.15) } : undefined}>
               <h3 
                 className={`font-bold drop-shadow-lg ${isLargeDisplay ? 'mb-3 md:mb-4 lg:mb-6' : 'mb-1 md:mb-2 lg:mb-3'}`}
                 style={{ 
@@ -145,7 +164,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                   fontSize: isLargeDisplay
                     ? 'clamp(2rem, 4vw, 4rem)'
                     : 'clamp(1rem, 2vw, 2.5rem)',
-                  color: settings.colors.prayerNamesBar
+                  color: nameColor
                 }}
               >
                 {prayer.name}
@@ -159,7 +178,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                     fontSize: isLargeDisplay
                       ? 'clamp(1.5rem, 3vw, 3rem)'
                       : 'clamp(0.8rem, 1.5vw, 1.8rem)',
-                    color: settings.colors.adhanTimes
+                    color: adhanColor
                   }}
                 >
                   {formatTime(prayer.time, settings.location.timezone)}
@@ -172,7 +191,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                     fontSize: isLargeDisplay
                       ? 'clamp(1.5rem, 3vw, 3rem)'
                       : 'clamp(0.8rem, 1.5vw, 1.8rem)',
-                    color: settings.colors.iqamahTimes
+                    color: iqamahColor
                   }}
                 >
                   {formatTime(iqamahTime, settings.location.timezone)}
