@@ -5,49 +5,43 @@
 - Digital mosque display application (شاشات المساجد) — background images, prayer times, and related content.
 - Primary users: mosque admins who upload/manage backgrounds; display screens run unattended in mosques.
 - Super-admin panel manages all mosque accounts: list, edit, delete mosque records and settings.
-- Offline resilience is critical: screens must keep showing backgrounds during internet outages.
-- No Ramadan-specific features yet; only Hijri date shows the month name automatically. Ramadan features (imsak/suhour alerts, Ramadan mode, decorations, tarawih times, countdown) discussed — interest confirmed, scope undecided.
+- Offline resilience is critical: screens must keep showing content during internet outages.
 - Prayer times display has two layouts: portrait table (name, adhan, iqamah columns) and landscape strip (six columns including sunrise/الشروق); Friday shows "الجمعة" instead of "الظهر".
+- Post-prayer adhkar (دعاء بعد الصلاة) screen is being converted from text display to a full-screen image per orientation: default bundled images (portrait + landscape), with each mosque able to upload its own replacement images from its account settings.
+- No Ramadan-specific features yet; only Hijri date shows the month name automatically. Ramadan features (imsak/suhour alerts, Ramadan mode, decorations, tarawih times, countdown) discussed — interest confirmed, scope undecided.
 
 ## Brand personality & voice
 
 - Communication in Arabic; user-facing messages remain Arabic.
-- Helpful, practical, diagnostic tone when reporting issues/plans; plans end with an instruction to switch to "Build" mode and execute.
+- Helpful, practical, diagnostic tone; plans end with an instruction to switch to "Build" mode and execute.
 
 ## Visual design & UX direction
 
-- Supports portrait (عمودية) and landscape (أفقية) orientations; default backgrounds exist for each.
-- Background card UI in settings; empty/broken cards shown as failure state.
-- Mosque account cards in admin panel show name, email, city, creation date; Edit/Delete buttons per card with confirmation dialog naming the mosque.
-- Admin UI used on phone and computer — responsive layout required.
-- Next-prayer highlighting (implemented, shipped): highlight the **next** prayer, not the current one. Distinct color for name/adhan/iqamah plus light row background (portrait) / column highlight (landscape). Color+background only — user explicitly declined animated indicators.
-- Highlight color configurable in settings as a new entry in the existing colors list ("لون تمييز الصلاة التالية"); default is light gold (ذهبي فاتح), chosen to work on default backgrounds.
+- Supports portrait (عمودية) and landscape (أفقية) orientations; default assets exist for each, including new default post-prayer adhkar images.
+- Adhkar image shown full-screen preserving aspect ratio, no distortion/cropping; auto-fallback to default image if custom image fails to load — never a blank/error screen.
+- Settings will add a "صور أذكار ما بعد الصلاة" section: separate preview per orientation, independent upload/replace per orientation, reset-to-default option per orientation. Kept separate from general background settings to avoid accidental changes.
+- Next-prayer highlighting (shipped): highlight the **next** prayer, not the current one. Distinct configurable color ("لون تمييز الصلاة التالية", default light gold/ذهبي فاتح) plus light row background (portrait) / column highlight (landscape). Color+background only — user explicitly declined animations.
+- Mosque account cards in admin panel show name, email, city, creation date; Edit/Delete with confirmation dialog naming the mosque. Admin UI responsive for phone and computer.
 
 ## Decisions, constraints & rationale
 
-- Next-prayer highlight rules (user-confirmed): (1) sunrise (الشروق) always skipped — never highlighted, calculation jumps to the next actual prayer; (2) color + background only, no animation; (3) highlight persists through the highlighted prayer's own period (moot since screen switches to prayer/adhkar mode).
-- Highlight window: prayer period = its iqamah time + configured prayer duration; next-prayer highlight starts at previous period's end. Uses device time already used by the app → works online/offline, respects saved time adjustments.
-- No calculation available (e.g., before Fajr) → table renders normally without highlight, no error state.
-- Settings merge mechanism gives existing mosques the new highlight color default without losing saved settings.
-- Implementation scoped to the prayer-times strip only — time calculation, prayer/adhkar screens, ads, backgrounds untouched. Includes: new default color in settings, next-prayer calculation function in the accounts/calculations file, highlight applied in both portrait/landscape strips, color conversion utility cleanup. Build passes.
-- Backend: Firebase Storage for background uploads; Supabase available as alternative (unconfirmed migration). Mosque data in Firebase currently.
-- Admin-only permissions enforced at database rule level for edit/delete.
-- Changing mosque login (email/password) requires secure server-side step — cannot be done client-side.
+- Adhkar-image change scope: only the post-prayer adhkar screen and its settings; prayer screen during prayer, other adhkar screens, prayer times, general backgrounds, ads untouched. Display duration/timing unchanged. Old adhkar text no longer displayed, but existing settings preserved (merge, no data loss).
+- Adhkar images stored per-mosque account (no cross-mosque visibility), images only (no video), type/size validated before upload, local cached copy for offline use with bundled default as permanent fallback; screen updates automatically after save.
+- Next-prayer highlight rules (user-confirmed): sunrise (الشروق) always skipped; color+background only; highlight persists through the prayer's period (moot — screen switches to prayer/adhkar mode). Window = iqamah time + configured prayer duration; uses device time (works offline, respects time adjustments). No calculation available → normal render, no error.
+- Settings merge mechanism gives existing mosques new defaults (highlight color, default adhkar images) without losing saved settings.
+- Backend: Firebase Storage for uploads; Supabase available as alternative (unconfirmed migration). Mosque data in Firebase currently.
+- Admin-only permissions enforced at database rule level; changing mosque login (email/password) requires secure server-side step.
 - Deleting a mosque removes record, display settings, uploaded backgrounds, and revokes login access.
-- Local caching (current, buggy): saves local copy only after successful online load — fails if internet drops before save.
-- Workaround: two default backgrounds for stable display with/without internet — not fully implemented.
-- Background identity keyed by filename only; stale local copies persist when image content changes.
-- Tarawih times not computable automatically — would need per-mosque manual entry if implemented.
+- Known background-caching bug: local copy saved only after successful online load; fails if internet drops first. Workaround (two default backgrounds) not fully implemented. Background identity keyed by filename only — stale local copies persist when image content changes.
+- Tarawih times not computable automatically — would need per-mosque manual entry.
 
 ## Open questions & assumptions
 
+- Adhkar image plan (pending user answers): keep or remove the old adhkar text edit box as fallback? Is a reset-to-default button wanted (plan assumes yes)? Upload size cap (e.g., 5 MB)?
 - Assumption: highlight color default satisfies all mosques without per-mosque tuning beyond the settings option.
 - Keep Firebase or migrate to Supabase (storage and auth)?
 - Which settings can admin edit: name/location only, or also login email, password, display settings (madhab, backgrounds)?
 - Deletion: remove immediately or archive for restoration?
 - Display environment: fixed browser or installed app? Required offline duration?
-- Max upload size for weak devices (e.g., 5 MB)?
-- Do old background URLs still resolve, or deleted/expired?
-- Storage upload rules correctly configured for mosque accounts?
-- Are default backgrounds registered for PWA/offline precaching?
+- Do old background URLs still resolve, or deleted/expired? Are default backgrounds registered for PWA/offline precaching?
 - Ramadan: which features matter most? Auto-activate by Hijri month or manual toggle? Fixed or varying tarawih time?
