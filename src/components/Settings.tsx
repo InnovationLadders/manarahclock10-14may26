@@ -1156,7 +1156,6 @@ const Settings: React.FC<SettingsProps> = ({
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                   {[
                     { key: 'fajr', name: 'الفجر' },
-                    { key: 'sunrise', name: 'الشروق' },
                     { key: 'dhuhr', name: 'الظهر' },
                     { key: 'asr', name: 'العصر' },
                     { key: 'maghrib', name: 'المغرب' },

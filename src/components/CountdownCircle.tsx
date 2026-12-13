@@ -57,19 +57,6 @@ const CountdownCircle: React.FC<CountdownCircleProps> = ({
             {nextPrayer.isIqamah ? 'الوقت المتبقي للإقامة' : 'الوقت المتبقي للأذان'}
           </div>
 
-          {/* اسم الصلاة */}
-          <div
-            className="mb-2 md:mb-3 drop-shadow-lg text-center"
-            style={{
-              fontFamily: `${settings.fontSettings.prayerNames.fontFamily}, serif`,
-              fontWeight: settings.fontSettings.prayerNames.fontWeight,
-              fontSize: 'clamp(1rem, 2vw, 2.5rem)',
-              color: settings.colors.prayerName
-            }}
-          >
-            صلاة {nextPrayer.name}
-          </div>
-
           {/* العد التنازلي */}
           <div
             className="drop-shadow-lg text-center"

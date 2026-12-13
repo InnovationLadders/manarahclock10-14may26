@@ -43,22 +43,6 @@ const CountdownRectangle: React.FC<CountdownRectangleProps> = ({
         {/* خط فاصل */}
         <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-white/40 to-transparent mb-2"></div>
 
-        {/* اسم الصلاة */}
-        <div
-          className="mb-2 drop-shadow-lg text-center leading-tight"
-          style={{
-            fontFamily: `${settings.fontSettings.prayerNames.fontFamily}, serif`,
-            fontWeight: settings.fontSettings.prayerNames.fontWeight,
-            fontSize: 'clamp(1.2rem, 2vw, 2.5rem)',
-            color: settings.colors.prayerName
-          }}
-        >
-          صلاة {nextPrayer.name}
-        </div>
-
-        {/* خط فاصل */}
-        <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-white/40 to-transparent mb-2"></div>
-
         {/* العد التنازلي */}
         <div
           className="drop-shadow-lg text-center leading-tight"

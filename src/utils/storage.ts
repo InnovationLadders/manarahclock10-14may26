@@ -146,7 +146,7 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   iqamahDelays: {
     fajr: 25,
-    sunrise: 10,
+    sunrise: 0,
     dhuhr: 20,
     asr: 20,
     maghrib: 10,
@@ -230,7 +230,9 @@ const normalizeSettings = (raw: any): Settings => {
   const selectedBackgroundId = backgrounds.some(bg => bg.id === merged.selectedBackgroundId)
     ? merged.selectedBackgroundId
     : null;
-  return { ...merged, backgrounds, selectedBackgroundId };
+  // الشروق ليست صلاة بل نهاية وقت الفجر: إقامتها مطابقة لأذانها دائماً
+  const iqamahDelays = { ...merged.iqamahDelays, sunrise: 0 };
+  return { ...merged, backgrounds, selectedBackgroundId, iqamahDelays };
 };
 
 // جلب الإعدادات من التخزين المحلي
