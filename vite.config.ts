@@ -61,6 +61,20 @@ export default defineConfig({
             console.warn('Could not copy backgrounds folder:', e);
           }
         }
+
+        // نسخ مجلد صور أذكار ما بعد الصلاة الافتراضية
+        const adhkarSrc = join(publicDir, 'adhkar');
+        const adhkarDest = join(distDir, 'adhkar');
+        if (existsSync(adhkarSrc)) {
+          try {
+            mkdirSync(adhkarDest, { recursive: true });
+            for (const file of readdirSync(adhkarSrc)) {
+              copyFileSync(join(adhkarSrc, file), join(adhkarDest, file));
+            }
+          } catch (e) {
+            console.warn('Could not copy adhkar folder:', e);
+          }
+        }
       }
     },
     react(),
@@ -137,6 +151,19 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
               expiration: {
                 maxEntries: 30,
+                maxAgeSeconds: 60 * 60 * 24 * 90
+              }
+            }
+          },
+          {
+            // صور أذكار ما بعد الصلاة الافتراضية — CacheFirst للعمل بدون إنترنت
+            urlPattern: /\/adhkar\/.+\.(png|jpg|jpeg|webp)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'adhkar-images-cache',
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: {
+                maxEntries: 10,
                 maxAgeSeconds: 60 * 60 * 24 * 90
               }
             }
