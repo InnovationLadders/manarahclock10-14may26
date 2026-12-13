@@ -597,6 +597,32 @@ export const uploadBackgroundImage = async (
   }
 };
 
+const DHIKR_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+
+// رفع صورة أذكار ما بعد الصلاة (صور فقط، حد أقصى 5 ميغابايت)
+export const uploadDhikrImage = async (
+  file: File,
+  orientation: 'portrait' | 'landscape',
+  user: User
+): Promise<string> => {
+  if (!file.type.startsWith('image/')) {
+    throw new Error('يُقبل رفع الصور فقط. مقاطع الفيديو والملفات الأخرى غير مقبولة.');
+  }
+  if (file.size > DHIKR_IMAGE_MAX_BYTES) {
+    throw new Error('حجم الصورة يتجاوز الحد الأقصى وهو 5 ميغابايت. يرجى اختيار صورة أصغر.');
+  }
+
+  try {
+    const fileExtension = file.name.split('.').pop() || 'jpg';
+    const fileName = `adhkar_${orientation}_${Date.now()}.${fileExtension}`;
+    const storageRef = ref(storage, `adhkar_images/${user.uid}/${fileName}`);
+    const uploadResult = await uploadBytes(storageRef, file);
+    return await getDownloadURL(uploadResult.ref);
+  } catch (error: any) {
+    throw new Error(getUploadErrorMessage(error));
+  }
+};
+
 const getUploadErrorMessage = (error: any): string => {
   if (typeof navigator !== 'undefined' && !navigator.onLine) {
     return 'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم أعد المحاولة.';

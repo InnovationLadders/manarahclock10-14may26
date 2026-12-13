@@ -140,6 +140,10 @@ export interface Settings {
   enablePostPrayerDhikrScreen: boolean;
   postPrayerDhikrDuration: number;
   postPrayerDhikrText: string;
+  postPrayerDhikrImages?: {
+    portraitUrl?: string;
+    landscapeUrl?: string;
+  };
   postPrayerDhikrScreenHeight: number;
   showDuasPanel: boolean;
   showAnnouncementsPanel: boolean;

@@ -31,6 +31,7 @@ import { Settings as SettingsType, BackgroundItem, COUNTRIES, CALCULATION_METHOD
 import { getSettings, saveSettings, uploadBackgroundImage, addBackgroundToSettings, removeBackgroundFromSettings, deleteBackgroundImage, updateUserPassword } from '../utils/storage';
 import { deleteCachedBackground } from '../utils/backgroundCache';
 import LayoutColorSettings from './LayoutColorSettings';
+import DhikrImagesSection from './DhikrImagesSection';
 import LocationPicker from './LocationPicker';
 import { getCitiesByCountry, getCityCoordinates } from '../data/cities';
 
@@ -1085,17 +1086,14 @@ const Settings: React.FC<SettingsProps> = ({
                 </div>
               </div>
 
-              {/* أذكار ما بعد الصلاة */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4">أذكار ما بعد الصلاة</h3>
-                <textarea
-                  value={settings.postPrayerDhikrText}
-                  onChange={(e) => updateSettings({ postPrayerDhikrText: e.target.value })}
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent resize-none"
-                  rows={8}
-                  placeholder="أدخل أذكار ما بعد الصلاة هنا..."
-                />
-              </div>
+              {/* أذكار ما بعد الصلاة - صور (تم إخفاء مربع النص القديم) */}
+              <DhikrImagesSection
+                settings={settings}
+                user={user}
+                onSettingsChange={(updates) => updateSettings(updates)}
+                onSaved={() => { setSaveSuccess(true); onRefreshSettings(); setTimeout(() => setSaveSuccess(false), 3000); }}
+                onError={(msg) => setSaveError(msg)}
+              />
 
               {/* إعدادات إظهار النوافذ */}
               <div className="border-t border-white/10 pt-8">
