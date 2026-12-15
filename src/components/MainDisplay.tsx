@@ -537,7 +537,8 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
                   <div 
                     className="font-bold drop-shadow-2xl" 
                     style={{ 
-                      fontFamily: 'Cairo, sans-serif',
+                      fontFamily: `${settings.fontSettings.mainTime.fontFamily}, sans-serif`,
+                      fontWeight: settings.fontSettings.mainTime.fontWeight,
                       fontSize: 'clamp(3rem, 9vw, 4.5rem)',
                       color: settings.colors.mainTime
                     }}
@@ -557,7 +558,8 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
                     <div
                       className="drop-shadow-lg"
                       style={{
-                        fontFamily: 'Cairo, sans-serif',
+                        fontFamily: `${settings.fontSettings.gregorianDate.fontFamily}, sans-serif`,
+                        fontWeight: settings.fontSettings.gregorianDate.fontWeight,
                         fontSize: 'clamp(1.1rem, 2.8vw, 1.4rem)',
                         color: settings.colors.gregorianDate
                       }}
@@ -639,7 +641,8 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
                   <div 
                     className="font-bold drop-shadow-2xl" 
                     style={{ 
-                      fontFamily: 'Cairo, sans-serif',
+                      fontFamily: `${settings.fontSettings.mainTime.fontFamily}, sans-serif`,
+                      fontWeight: settings.fontSettings.mainTime.fontWeight,
                       fontSize: 'clamp(3.8rem, 6vw, 6rem)',
                       color: settings.colors.mainTime
                     }}
@@ -659,7 +662,8 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
                     <div
                       className="drop-shadow-lg"
                       style={{
-                        fontFamily: 'Cairo, sans-serif',
+                        fontFamily: `${settings.fontSettings.gregorianDate.fontFamily}, sans-serif`,
+                        fontWeight: settings.fontSettings.gregorianDate.fontWeight,
                         fontSize: 'clamp(1.4rem, 2.1vw, 1.7rem)',
                         color: settings.colors.gregorianDate
                       }}

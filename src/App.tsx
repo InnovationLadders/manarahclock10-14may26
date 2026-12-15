@@ -428,30 +428,33 @@ const MainApp: React.FC = () => {
       >
         <MainDisplay user={user} mosqueFound={mosqueFound} mosqueId={mosqueId} prayerTimes={prayerTimes} settings={settings} isFriday={isFriday} />
 
-        {/* الشعار + زر القائمة — داخل مساحة الساعة فيدوران مع اتجاهها */}
+        {/* الشعار + زر القائمة — داخل مساحة الساعة فيدوران مع اتجاهها
+            في الوضع الطولي يدور الشعار 90° ليطابق اتجاه النصوص، وزر القائمة بجانبه */}
         <div
-          className="absolute top-4 right-4 z-50 flex flex-col items-center gap-2"
+          className="absolute top-4 right-4 z-50"
           ref={menuContainerRef}
           onClick={(e) => e.stopPropagation()}
           onDoubleClick={(e) => e.stopPropagation()}
         >
-          <img
-            src="/logo_MANARAH_25.svg"
-            alt="شعار منارة — افتح القائمة"
-            onClick={() => setShowMenu((v) => !v)}
-            className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 object-contain drop-shadow-2xl cursor-pointer"
-            style={{ filter: 'drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))' }}
-          />
-          <button
-            onClick={() => setShowMenu((v) => !v)}
-            className="p-2.5 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300"
-            title="القائمة"
-          >
-            <Menu className="w-5 h-5 text-white" />
-          </button>
+          <div className="flex flex-col items-center gap-2">
+            <img
+              src="/logo_MANARAH_25.svg"
+              alt="شعار منارة — افتح القائمة"
+              onClick={() => setShowMenu((v) => !v)}
+              className={`w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 object-contain drop-shadow-2xl cursor-pointer ${isPortrait ? 'rotate-90' : ''}`}
+              style={{ filter: 'drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))' }}
+            />
+            <button
+              onClick={() => setShowMenu((v) => !v)}
+              className={`p-2.5 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300 ${isPortrait ? 'rotate-90' : ''}`}
+              title="القائمة"
+            >
+              <Menu className="w-5 h-5 text-white" />
+            </button>
+          </div>
 
           {showMenu && (
-            <div className="absolute right-0 top-full mt-1 w-52 rounded-xl overflow-hidden border border-white/20 backdrop-blur-md bg-black/60 shadow-2xl">
+            <div className={`absolute right-0 top-full mt-1 w-52 rounded-xl overflow-hidden border border-white/20 backdrop-blur-md bg-black/60 shadow-2xl ${isPortrait ? 'rotate-90 origin-top-right' : ''}`}>
               <button
                 onClick={() => { setShowMenu(false); handleSettingsClick(); }}
                 className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
