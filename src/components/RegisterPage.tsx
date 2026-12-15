@@ -413,6 +413,7 @@ const RegisterPage: React.FC = () => {
                   placeholder="mosque@example.com"
                   dir="ltr"
                 />
+                <p className="text-white/40 text-xs mt-2">تأكد من صحة البريد الإلكتروني — سيُستخدم لاسترجاع كلمة المرور.</p>
               </div>
 
               <div>

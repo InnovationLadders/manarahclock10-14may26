@@ -498,6 +498,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ user, onLogout, onBack }) => {
                         required
                         disabled={creating}
                       />
+                      <p className="text-white/40 text-xs mt-2">تأكد من صحة البريد الإلكتروني — سيُستخدم لاسترجاع كلمة المرور.</p>
                     </div>
 
                     {/* كلمة المرور */}
