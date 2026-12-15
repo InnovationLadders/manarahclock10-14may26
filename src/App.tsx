@@ -429,14 +429,15 @@ const MainApp: React.FC = () => {
         <MainDisplay user={user} mosqueFound={mosqueFound} mosqueId={mosqueId} prayerTimes={prayerTimes} settings={settings} isFriday={isFriday} />
 
         {/* الشعار + زر القائمة — داخل مساحة الساعة فيدوران مع اتجاهها
-            في الوضع الطولي يدور الشعار 90° ليطابق اتجاه النصوص، وزر القائمة بجانبه */}
+            في الوضع الطولي يدور المحتوى 90°، لذا يُرتب الشعار والزر أفقياً
+            ليبديا الزر تحت الشعار باتجاه نصوص الشاشة بعد الدوران */}
         <div
           className="absolute top-4 right-4 z-50"
           ref={menuContainerRef}
           onClick={(e) => e.stopPropagation()}
           onDoubleClick={(e) => e.stopPropagation()}
         >
-          <div className="flex flex-col items-center gap-2">
+          <div className={`flex items-center gap-2 ${isPortrait ? 'flex-row' : 'flex-col'}`}>
             <img
               src="/logo_MANARAH_25.svg"
               alt="شعار منارة — افتح القائمة"
