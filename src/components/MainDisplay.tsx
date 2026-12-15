@@ -222,18 +222,6 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
       {/* طبقة تراكب شفافة */}
       <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-black/40 to-black/60" />
 
-      {/* الشعار في الزاوية العلوية اليمنى */}
-      <div className="absolute top-4 right-4 z-50">
-        <img
-          src="/logo_MANARAH_25.svg"
-          alt="شعار منارة"
-          className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 object-contain drop-shadow-2xl"
-          style={{
-            filter: 'drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))'
-          }}
-        />
-      </div>
-
       {/* المحتوى حسب نوع الشاشة */}
       {settings.screenType === 'dawahScreen' ? (
         // الشاشة الدعوية (التخطيط الأصلي)

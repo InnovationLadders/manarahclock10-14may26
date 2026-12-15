@@ -45,15 +45,15 @@ export const DEFAULT_SETTINGS: Settings = {
   screenType: 'prayerTimes',
   fontSettings: {
     mosqueName: {
-      fontFamily: 'Almarai',
+      fontFamily: 'Amiri',
       fontWeight: '900'
     },
     mainTime: {
-      fontFamily: 'Tajawal',
+      fontFamily: 'Amiri',
       fontWeight: '900'
     },
     gregorianDate: {
-      fontFamily: 'Cairo',
+      fontFamily: 'Amiri',
       fontWeight: '400'
     },
     hijriDate: {
@@ -61,7 +61,7 @@ export const DEFAULT_SETTINGS: Settings = {
       fontWeight: '600'
     },
     prayerTimes: {
-      fontFamily: 'Cairo',
+      fontFamily: 'Amiri',
       fontWeight: '900'
     },
     prayerNames: {
@@ -69,7 +69,7 @@ export const DEFAULT_SETTINGS: Settings = {
       fontWeight: '600'
     },
     countdown: {
-      fontFamily: 'Cairo',
+      fontFamily: 'Amiri',
       fontWeight: '700'
     },
     duasFontSize: 50,
@@ -77,7 +77,7 @@ export const DEFAULT_SETTINGS: Settings = {
     duasFontWeight: '400',
     autoAdjustDuasFontSize: true,
     announcementsFontSize: 48,
-    announcementsFontFamily: 'Cairo',
+    announcementsFontFamily: 'Amiri',
     announcementsFontWeight: '500',
     autoAdjustAnnouncementsFontSize: true,
     postPrayerDhikrFontSize: 35,
@@ -98,8 +98,8 @@ export const DEFAULT_SETTINGS: Settings = {
     iqamahTimes: '#ffffff',
     duasTitle: '#ffffff',
     duasText: '#ffffff',
-    announcementsTitle: '#ffffff',
-    announcementsText: '#ffffff',
+    announcementsTitle: '#b8860b',
+    announcementsText: '#b8860b',
     nextPrayerHighlight: '#ffd54f'
   },
   layout: {

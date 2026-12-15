@@ -39,12 +39,10 @@ const MainApp: React.FC = () => {
   const [userIsAdmin, setUserIsAdmin] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
   const { updateAvailable, reloadApp, clearCache } = usePWAUpdate();
-  const [showControls, setShowControls] = useState(true);
   const [showMenu, setShowMenu] = useState(false);
   const [manualScreenOverride, setManualScreenOverride] = useState<'mainDisplay' | null>(null);
   const [showClockWarning, setShowClockWarning] = useState(false);
   const [clockWarningDismissed, setClockWarningDismissed] = useState(false);
-  const hideTimer = useRef<NodeJS.Timeout | null>(null);
   const menuContainerRef = useRef<HTMLDivElement | null>(null);
   const currentTime = useCurrentTime();
   const [windowSize, setWindowSize] = useState({ w: window.innerWidth, h: window.innerHeight });
@@ -199,23 +197,10 @@ const MainApp: React.FC = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [showMenu]);
 
-  // إخفاء الأزرار تلقائياً بعد 5 ثوانٍ من التحميل
-  useEffect(() => {
-    const initialTimer = setTimeout(() => {
-      setShowControls(false);
-    }, 5000);
-
-    return () => clearTimeout(initialTimer);
-  }, []);
-
-  // إظهار الأزرار عند تمرير الماوس
-  const handleMouseEnter = () => {};
-
-  // إخفاء الأزرار بعد 30 ثانية من مغادرة الماوس
-  const handleMouseLeave = () => {};
-
-  // إظهار الأزرار عند اللمس على الجوال
-  const handleTouchStart = () => {};
+  // النقر المزدوج على الشاشة يفتح قائمة التحكم
+  const handleDisplayDoubleClick = () => {
+    setShowMenu((v) => !v);
+  };
 
   const handleSettingsClick = () => {
     // Always show login page when settings is clicked
@@ -439,9 +424,7 @@ const MainApp: React.FC = () => {
       <div
         className="relative overflow-hidden"
         style={{ ...canvasStyle, zIndex: 1 }}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onTouchStart={handleTouchStart}
+        onDoubleClick={handleDisplayDoubleClick}
       >
         <MainDisplay user={user} mosqueFound={mosqueFound} mosqueId={mosqueId} prayerTimes={prayerTimes} settings={settings} isFriday={isFriday} />
       </div>
@@ -475,20 +458,27 @@ const MainApp: React.FC = () => {
         </div>
       )}
 
-      {/* زر القائمة الثابت — أعلى اليسار، دائم الظهور */}
-      <div className={`fixed top-4 left-4 z-50 ${
-        isPortrait ? 'rotate-90 origin-top-left' : ''
+      {/* الشعار + زر القائمة الثابت — أعلى اليمين، دائم الظهور */}
+      <div className={`fixed top-4 right-4 z-50 flex flex-col items-center gap-2 ${
+        isPortrait ? 'rotate-0' : ''
       }`} ref={menuContainerRef}>
+        <img
+          src="/logo_MANARAH_25.svg"
+          alt="شعار منارة — افتح القائمة"
+          onClick={() => setShowMenu((v) => !v)}
+          className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 object-contain drop-shadow-2xl cursor-pointer"
+          style={{ filter: 'drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))' }}
+        />
         <button
           onClick={() => setShowMenu((v) => !v)}
-          className="p-3 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300"
+          className="p-2.5 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300"
           title="القائمة"
         >
-          <Menu className="w-6 h-6 text-white" />
+          <Menu className="w-5 h-5 text-white" />
         </button>
 
         {showMenu && (
-          <div className="absolute left-0 mt-2 w-52 rounded-xl overflow-hidden border border-white/20 backdrop-blur-md bg-black/60 shadow-2xl">
+          <div className="absolute right-0 top-full mt-1 w-52 rounded-xl overflow-hidden border border-white/20 backdrop-blur-md bg-black/60 shadow-2xl">
             <button
               onClick={() => { setShowMenu(false); handleSettingsClick(); }}
               className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
