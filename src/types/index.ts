@@ -147,6 +147,10 @@ export interface Settings {
   postPrayerDhikrScreenHeight: number;
   showDuasPanel: boolean;
   showAnnouncementsPanel: boolean;
+  oneTimeDefaultsApplied?: {
+    amiriFont?: boolean;
+    darkYellowAds?: boolean;
+  };
   fridaySettings: {
     enabled: boolean;
     firstAdhanAdjustment: number;

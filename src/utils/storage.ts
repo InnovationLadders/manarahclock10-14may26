@@ -184,6 +184,7 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   enablePostPrayerDhikrScreen: true,
   postPrayerDhikrDuration: 5,
+  oneTimeDefaultsApplied: { amiriFont: true, darkYellowAds: true },
   postPrayerDhikrText: `أستغفر الله (3) مرات.
 اللهم أنت السلام، ومنكَ السلام، تباركتَ يا ذا الجلالِ والإكرام.
 لا إله إلا الله وحده لا شريك له، له الملك، وله الحمد، وهو على كل شيء قدير.
@@ -222,6 +223,39 @@ const deepMerge = (target: any, source: any): any => {
   return result;
 };
 
+// قواعد تُطبّق مرة واحدة على المساجد الحالية: خط أميري والأصفر الغامق للإعلانات
+// تُقرأ العلامة من الإعدادات المحفوظة (قبل الدمج مع الافتراضيات) حتى لا تُعبّأ من الافتراضيات
+const applyOneTimeDefaults = (s: Settings, raw: any): Settings => {
+  const flags = raw?.oneTimeDefaultsApplied ?? {};
+  if (flags.amiriFont && flags.darkYellowAds) return s;
+
+  const result: Settings = { ...s };
+  if (!flags.amiriFont) {
+    result.fontSettings = {
+      ...result.fontSettings,
+      mosqueName: { ...result.fontSettings.mosqueName, fontFamily: 'Amiri' },
+      mainTime: { ...result.fontSettings.mainTime, fontFamily: 'Amiri' },
+      gregorianDate: { ...result.fontSettings.gregorianDate, fontFamily: 'Amiri' },
+      hijriDate: { ...result.fontSettings.hijriDate, fontFamily: 'Amiri' },
+      prayerTimes: { ...result.fontSettings.prayerTimes, fontFamily: 'Amiri' },
+      prayerNames: { ...result.fontSettings.prayerNames, fontFamily: 'Amiri' },
+      countdown: { ...result.fontSettings.countdown, fontFamily: 'Amiri' },
+      duasFontFamily: 'Amiri',
+      announcementsFontFamily: 'Amiri',
+      postPrayerDhikrFontFamily: 'Amiri',
+    };
+  }
+  if (!flags.darkYellowAds) {
+    result.colors = {
+      ...result.colors,
+      announcementsTitle: '#b8860b',
+      announcementsText: '#b8860b',
+    };
+  }
+  result.oneTimeDefaultsApplied = { amiriFont: true, darkYellowAds: true };
+  return result;
+};
+
 // دمج الإعدادات المحفوظة مع الافتراضية وتنظيف الخلفيات الافتراضية القديمة
 const normalizeSettings = (raw: any): Settings => {
   const merged = deepMerge(DEFAULT_SETTINGS, raw) as Settings;
@@ -232,7 +266,7 @@ const normalizeSettings = (raw: any): Settings => {
     : null;
   // الشروق ليست صلاة بل نهاية وقت الفجر: إقامتها مطابقة لأذانها دائماً
   const iqamahDelays = { ...merged.iqamahDelays, sunrise: 0 };
-  return { ...merged, backgrounds, selectedBackgroundId, iqamahDelays };
+  return applyOneTimeDefaults({ ...merged, backgrounds, selectedBackgroundId, iqamahDelays }, raw);
 };
 
 // جلب الإعدادات من التخزين المحلي

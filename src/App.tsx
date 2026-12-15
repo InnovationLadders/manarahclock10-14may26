@@ -427,6 +427,62 @@ const MainApp: React.FC = () => {
         onDoubleClick={handleDisplayDoubleClick}
       >
         <MainDisplay user={user} mosqueFound={mosqueFound} mosqueId={mosqueId} prayerTimes={prayerTimes} settings={settings} isFriday={isFriday} />
+
+        {/* الشعار + زر القائمة — داخل مساحة الساعة فيدوران مع اتجاهها */}
+        <div
+          className="absolute top-4 right-4 z-50 flex flex-col items-center gap-2"
+          ref={menuContainerRef}
+          onClick={(e) => e.stopPropagation()}
+          onDoubleClick={(e) => e.stopPropagation()}
+        >
+          <img
+            src="/logo_MANARAH_25.svg"
+            alt="شعار منارة — افتح القائمة"
+            onClick={() => setShowMenu((v) => !v)}
+            className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 object-contain drop-shadow-2xl cursor-pointer"
+            style={{ filter: 'drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))' }}
+          />
+          <button
+            onClick={() => setShowMenu((v) => !v)}
+            className="p-2.5 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300"
+            title="القائمة"
+          >
+            <Menu className="w-5 h-5 text-white" />
+          </button>
+
+          {showMenu && (
+            <div className="absolute right-0 top-full mt-1 w-52 rounded-xl overflow-hidden border border-white/20 backdrop-blur-md bg-black/60 shadow-2xl">
+              <button
+                onClick={() => { setShowMenu(false); handleSettingsClick(); }}
+                className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
+              >
+                <SettingsIcon className="w-5 h-5" />
+                <span>الإعدادات</span>
+              </button>
+              <button
+                onClick={() => { setShowMenu(false); toggleFullscreen(); }}
+                className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
+              >
+                {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+                <span>{isFullscreen ? 'الخروج من ملء الشاشة' : 'ملء الشاشة'}</span>
+              </button>
+              <button
+                onClick={() => { setShowMenu(false); navigate('/set-time'); }}
+                className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
+              >
+                <Clock className="w-5 h-5" />
+                <span>ضبط الوقت</span>
+              </button>
+              <button
+                onClick={() => { setShowMenu(false); navigate('/'); }}
+                className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm border-t border-white/10"
+              >
+                <Home className="w-5 h-5" />
+                <span>العودة للصفحة الرئيسية</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* تحذير انحراف الساعة */}
@@ -458,58 +514,6 @@ const MainApp: React.FC = () => {
         </div>
       )}
 
-      {/* الشعار + زر القائمة الثابت — أعلى اليمين، دائم الظهور */}
-      <div className={`fixed top-4 right-4 z-50 flex flex-col items-center gap-2 ${
-        isPortrait ? 'rotate-0' : ''
-      }`} ref={menuContainerRef}>
-        <img
-          src="/logo_MANARAH_25.svg"
-          alt="شعار منارة — افتح القائمة"
-          onClick={() => setShowMenu((v) => !v)}
-          className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 object-contain drop-shadow-2xl cursor-pointer"
-          style={{ filter: 'drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))' }}
-        />
-        <button
-          onClick={() => setShowMenu((v) => !v)}
-          className="p-2.5 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300"
-          title="القائمة"
-        >
-          <Menu className="w-5 h-5 text-white" />
-        </button>
-
-        {showMenu && (
-          <div className="absolute right-0 top-full mt-1 w-52 rounded-xl overflow-hidden border border-white/20 backdrop-blur-md bg-black/60 shadow-2xl">
-            <button
-              onClick={() => { setShowMenu(false); handleSettingsClick(); }}
-              className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
-            >
-              <SettingsIcon className="w-5 h-5" />
-              <span>الإعدادات</span>
-            </button>
-            <button
-              onClick={() => { setShowMenu(false); toggleFullscreen(); }}
-              className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
-            >
-              {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
-              <span>{isFullscreen ? 'الخروج من ملء الشاشة' : 'ملء الشاشة'}</span>
-            </button>
-            <button
-              onClick={() => { setShowMenu(false); navigate('/set-time'); }}
-              className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
-            >
-              <Clock className="w-5 h-5" />
-              <span>ضبط الوقت</span>
-            </button>
-            <button
-              onClick={() => { setShowMenu(false); navigate('/'); }}
-              className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm border-t border-white/10"
-            >
-              <Home className="w-5 h-5" />
-              <span>العودة للصفحة الرئيسية</span>
-            </button>
-          </div>
-        )}
-      </div>
     </>
   );
 };
