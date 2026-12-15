@@ -41,8 +41,8 @@ export const DEFAULT_SETTINGS: Settings = {
   rotateBackgrounds: false,
   rotationInterval: 30, // 30 ثانية
   selectedBackgroundId: null,
-  displayMode: 'landscape',
-  screenType: 'dawahScreen',
+  displayMode: 'portrait',
+  screenType: 'prayerTimes',
   fontSettings: {
     mosqueName: {
       fontFamily: 'Almarai',

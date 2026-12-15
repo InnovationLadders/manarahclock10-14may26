@@ -12,7 +12,7 @@ import PrayerInProgressScreen from './components/PrayerInProgressScreen';
 import PostPrayerDhikrScreen from './components/PostPrayerDhikrScreen';
 import { usePWAUpdate } from './hooks/usePWAUpdate';
 import { checkAdminStatus } from './utils/adminUtils';
-import { Settings as SettingsIcon, Maximize, Minimize, Clock, AlertTriangle, X } from 'lucide-react';
+import { Settings as SettingsIcon, Maximize, Minimize, Clock, AlertTriangle, X, Menu, Home } from 'lucide-react';
 import { detectClockReset, getSyncSource, recordDeviceTime } from './utils/timeCorrection';
 
 const MosquesLandingPage = lazy(() => import('./components/MosquesLandingPage'));
@@ -40,10 +40,12 @@ const MainApp: React.FC = () => {
   const [authLoading, setAuthLoading] = useState(true);
   const { updateAvailable, reloadApp, clearCache } = usePWAUpdate();
   const [showControls, setShowControls] = useState(true);
+  const [showMenu, setShowMenu] = useState(false);
   const [manualScreenOverride, setManualScreenOverride] = useState<'mainDisplay' | null>(null);
   const [showClockWarning, setShowClockWarning] = useState(false);
   const [clockWarningDismissed, setClockWarningDismissed] = useState(false);
   const hideTimer = useRef<NodeJS.Timeout | null>(null);
+  const menuContainerRef = useRef<HTMLDivElement | null>(null);
   const currentTime = useCurrentTime();
   const [windowSize, setWindowSize] = useState({ w: window.innerWidth, h: window.innerHeight });
 
@@ -185,6 +187,18 @@ const MainApp: React.FC = () => {
     }
   }, [automaticScreenState.state, manualScreenOverride]);
 
+  // إغلاق قائمة التحكم عند الضغط خارجها
+  useEffect(() => {
+    if (!showMenu) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuContainerRef.current && !menuContainerRef.current.contains(event.target as Node)) {
+        setShowMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showMenu]);
+
   // إخفاء الأزرار تلقائياً بعد 5 ثوانٍ من التحميل
   useEffect(() => {
     const initialTimer = setTimeout(() => {
@@ -195,30 +209,13 @@ const MainApp: React.FC = () => {
   }, []);
 
   // إظهار الأزرار عند تمرير الماوس
-  const handleMouseEnter = () => {
-    if (hideTimer.current) {
-      clearTimeout(hideTimer.current);
-      hideTimer.current = null;
-    }
-    setShowControls(true);
-  };
+  const handleMouseEnter = () => {};
 
   // إخفاء الأزرار بعد 30 ثانية من مغادرة الماوس
-  const handleMouseLeave = () => {
-    hideTimer.current = setTimeout(() => {
-      setShowControls(false);
-    }, 30000);
-  };
+  const handleMouseLeave = () => {};
 
   // إظهار الأزرار عند اللمس على الجوال
-  const handleTouchStart = () => {
-    if (hideTimer.current) {
-      clearTimeout(hideTimer.current);
-      hideTimer.current = null;
-    }
-    setShowControls(true);
-    hideTimer.current = setTimeout(() => setShowControls(false), 5000);
-  };
+  const handleTouchStart = () => {};
 
   const handleSettingsClick = () => {
     // Always show login page when settings is clicked
@@ -478,54 +475,50 @@ const MainApp: React.FC = () => {
         </div>
       )}
 
-      {/* أزرار التحكم — خارج حاوية الـ transform لتبقى على viewport مباشرة */}
-      <div
-        className={`fixed flex gap-3 z-50 transition-all duration-500 ${
-          isPortrait
-            ? 'top-24 right-8 -rotate-90 origin-top-right'
-            : 'top-4 right-4'
-        } ${
-          showControls
-            ? 'opacity-100 pointer-events-auto'
-            : 'opacity-0 pointer-events-none'
-        }`}
-      >
-        {/* زر ضبط الوقت */}
+      {/* زر القائمة الثابت — أعلى اليسار، دائم الظهور */}
+      <div className={`fixed top-4 left-4 z-50 ${
+        isPortrait ? 'rotate-90 origin-top-left' : ''
+      }`} ref={menuContainerRef}>
         <button
-          onClick={() => navigate('/set-time')}
-          className={`p-3 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300 ${
-            isPortrait ? 'rotate-90' : ''
-          }`}
-          title="ضبط الوقت"
+          onClick={() => setShowMenu((v) => !v)}
+          className="p-3 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300"
+          title="القائمة"
         >
-          <Clock className={`w-6 h-6 text-white ${isPortrait ? '-rotate-90' : ''}`} />
+          <Menu className="w-6 h-6 text-white" />
         </button>
 
-        {/* زر ملء الشاشة */}
-        <button
-          onClick={toggleFullscreen}
-          className={`p-3 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300 ${
-            isPortrait ? 'rotate-90' : ''
-          }`}
-          title={isFullscreen ? 'الخروج من ملء الشاشة' : 'ملء الشاشة'}
-        >
-          {isFullscreen ? (
-            <Minimize className={`w-6 h-6 text-white ${isPortrait ? '-rotate-90' : ''}`} />
-          ) : (
-            <Maximize className={`w-6 h-6 text-white ${isPortrait ? '-rotate-90' : ''}`} />
-          )}
-        </button>
-
-        {/* زر الإعدادات */}
-        <button
-          onClick={handleSettingsClick}
-          className={`p-3 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300 ${
-            isPortrait ? 'rotate-90' : ''
-          }`}
-          title={user ? 'الإعدادات' : 'تسجيل الدخول'}
-        >
-          <SettingsIcon className={`w-6 h-6 text-white ${isPortrait ? '-rotate-90' : ''}`} />
-        </button>
+        {showMenu && (
+          <div className="absolute left-0 mt-2 w-52 rounded-xl overflow-hidden border border-white/20 backdrop-blur-md bg-black/60 shadow-2xl">
+            <button
+              onClick={() => { setShowMenu(false); handleSettingsClick(); }}
+              className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
+            >
+              <SettingsIcon className="w-5 h-5" />
+              <span>الإعدادات</span>
+            </button>
+            <button
+              onClick={() => { setShowMenu(false); toggleFullscreen(); }}
+              className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
+            >
+              {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+              <span>{isFullscreen ? 'الخروج من ملء الشاشة' : 'ملء الشاشة'}</span>
+            </button>
+            <button
+              onClick={() => { setShowMenu(false); navigate('/set-time'); }}
+              className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"
+            >
+              <Clock className="w-5 h-5" />
+              <span>ضبط الوقت</span>
+            </button>
+            <button
+              onClick={() => { setShowMenu(false); navigate('/'); }}
+              className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm border-t border-white/10"
+            >
+              <Home className="w-5 h-5" />
+              <span>العودة للصفحة الرئيسية</span>
+            </button>
+          </div>
+        )}
       </div>
     </>
   );

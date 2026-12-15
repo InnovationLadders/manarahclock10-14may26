@@ -36,14 +36,14 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
       <div>
         <div className="px-4 md:px-6 lg:px-8 py-4 md:py-6 lg:py-8">
           {/* رؤوس الأعمدة */}
-          <div className="grid grid-cols-3 gap-x-8 md:gap-x-12 lg:gap-x-16 mb-4 md:mb-6 lg:mb-8">
+          <div className="grid grid-cols-3 gap-x-8 md:gap-x-12 lg:gap-x-16 mb-3 md:mb-4 lg:mb-5">
             <div className="text-right">
               <h3 
                 className="font-bold drop-shadow-lg"
                 style={{ 
                   fontFamily: `${settings.fontSettings.prayerNames.fontFamily}, serif`,
                   fontWeight: settings.fontSettings.prayerNames.fontWeight,
-                  fontSize: 'clamp(1.2rem, 3vw, 2rem)',
+                  fontSize: 'clamp(1.7rem, 4.2vw, 2.8rem)',
                   color: settings.colors.prayerNamesBar
                 }}
               >
@@ -56,7 +56,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                 style={{ 
                   fontFamily: `${settings.fontSettings.prayerNames.fontFamily}, serif`,
                   fontWeight: settings.fontSettings.prayerNames.fontWeight,
-                  fontSize: 'clamp(1.2rem, 3vw, 2rem)',
+                  fontSize: 'clamp(1.7rem, 4.2vw, 2.8rem)',
                   color: settings.colors.adhanTimes
                 }}
               >
@@ -69,7 +69,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                 style={{ 
                   fontFamily: `${settings.fontSettings.prayerNames.fontFamily}, serif`,
                   fontWeight: settings.fontSettings.prayerNames.fontWeight,
-                  fontSize: 'clamp(1.2rem, 3vw, 2rem)',
+                  fontSize: 'clamp(1.7rem, 4.2vw, 2.8rem)',
                   color: settings.colors.iqamahTimes
                 }}
               >
@@ -79,7 +79,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
           </div>
           
           {/* صفوف الصلوات */}
-          <div className="space-y-3 md:space-y-4 lg:space-y-6">
+          <div className="space-y-1.5 md:space-y-2 lg:space-y-3">
             {prayers.map((prayer) => {
             const iqamahTime = new Date(prayer.time.getTime() + prayer.delay * 60000);
             const isHighlighted = prayer.name === highlightedName;
@@ -96,7 +96,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                       style={{ 
                         fontFamily: `${settings.fontSettings.prayerNames.fontFamily}, serif`,
                   fontWeight: settings.fontSettings.prayerNames.fontWeight,
-                        fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
+                        fontSize: 'clamp(2.1rem, 5.6vw, 3.5rem)',
                         color: rowColor
                       }}
                     >
@@ -111,7 +111,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                       style={{ 
                         fontFamily: `${settings.fontSettings.prayerTimes.fontFamily}, sans-serif`,
                         fontWeight: settings.fontSettings.prayerTimes.fontWeight,
-                        fontSize: 'clamp(1.2rem, 3vw, 2rem)',
+                        fontSize: 'clamp(1.7rem, 4.2vw, 2.8rem)',
                         color: adhanColor
                       }}
                     >
@@ -126,7 +126,7 @@ const PrayerTimesBar: React.FC<PrayerTimesBarProps> = ({ prayerTimes, settings, 
                       style={{ 
                         fontFamily: `${settings.fontSettings.prayerTimes.fontFamily}, sans-serif`,
                         fontWeight: settings.fontSettings.prayerTimes.fontWeight,
-                        fontSize: 'clamp(1.2rem, 3vw, 2rem)',
+                        fontSize: 'clamp(1.7rem, 4.2vw, 2.8rem)',
                         color: iqamahColor
                       }}
                     >

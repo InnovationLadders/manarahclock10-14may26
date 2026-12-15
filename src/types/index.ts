@@ -280,6 +280,8 @@ export const BACKGROUND_IMAGES = [
 
 export const FONT_FAMILIES = [
   { key: 'Amiri', name: 'أميري (Amiri)' },
+  { key: 'Amiri Quran', name: 'أميري القرآني (Amiri Quran)' },
+  { key: 'Baloo Bhaijaan 2', name: 'بلو بهاجان (Baloo Bhaijaan)' },
   { key: 'Cairo', name: 'القاهرة (Cairo)' },
   { key: 'Tajawal', name: 'تجوال (Tajawal)' },
   { key: 'Almarai', name: 'المرعي (Almarai)' }

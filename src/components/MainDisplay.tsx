@@ -550,7 +550,7 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
                     className="font-bold drop-shadow-2xl" 
                     style={{ 
                       fontFamily: 'Cairo, sans-serif',
-                      fontSize: 'clamp(2rem, 6vw, 3rem)',
+                      fontSize: 'clamp(3rem, 9vw, 4.5rem)',
                       color: settings.colors.mainTime
                     }}
                   >
@@ -570,19 +570,19 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
                       className="drop-shadow-lg"
                       style={{
                         fontFamily: 'Cairo, sans-serif',
-                        fontSize: 'clamp(0.8rem, 2vw, 1rem)',
+                        fontSize: 'clamp(1.1rem, 2.8vw, 1.4rem)',
                         color: settings.colors.gregorianDate
                       }}
                     >
                       {getGregorianDate(settings.location.timezone)}
                     </div>
-                    <div className="text-white/40" style={{ fontSize: 'clamp(0.8rem, 2vw, 1rem)' }}>•</div>
+                    <div className="text-white/40" style={{ fontSize: 'clamp(1.1rem, 2.8vw, 1.4rem)' }}>•</div>
                     <div
                       className="drop-shadow-lg"
                       style={{
                         fontFamily: `${settings.fontSettings.hijriDate.fontFamily}, serif`,
                         fontWeight: settings.fontSettings.hijriDate.fontWeight,
-                        fontSize: 'clamp(0.9rem, 2.2vw, 1.2rem)',
+                        fontSize: 'clamp(1.3rem, 3.1vw, 1.7rem)',
                         color: settings.colors.hijriDate
                       }}
                     >
@@ -652,7 +652,7 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
                     className="font-bold drop-shadow-2xl" 
                     style={{ 
                       fontFamily: 'Cairo, sans-serif',
-                      fontSize: 'clamp(2.5rem, 4vw, 4rem)',
+                      fontSize: 'clamp(3.8rem, 6vw, 6rem)',
                       color: settings.colors.mainTime
                     }}
                   >
@@ -672,19 +672,19 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
                       className="drop-shadow-lg"
                       style={{
                         fontFamily: 'Cairo, sans-serif',
-                        fontSize: 'clamp(1rem, 1.5vw, 1.2rem)',
+                        fontSize: 'clamp(1.4rem, 2.1vw, 1.7rem)',
                         color: settings.colors.gregorianDate
                       }}
                     >
                       {getGregorianDate(settings.location.timezone)}
                     </div>
-                    <div className="text-white/40" style={{ fontSize: 'clamp(1rem, 1.5vw, 1.2rem)' }}>•</div>
+                    <div className="text-white/40" style={{ fontSize: 'clamp(1.4rem, 2.1vw, 1.7rem)' }}>•</div>
                     <div
                       className="drop-shadow-lg"
                       style={{
                         fontFamily: `${settings.fontSettings.hijriDate.fontFamily}, serif`,
                         fontWeight: settings.fontSettings.hijriDate.fontWeight,
-                        fontSize: 'clamp(1.1rem, 1.8vw, 1.5rem)',
+                        fontSize: 'clamp(1.5rem, 2.5vw, 2.1rem)',
                         color: settings.colors.hijriDate
                       }}
                     >
