@@ -5,11 +5,11 @@
 - Digital mosque display application (شاشات المساجد) — background images, prayer times, and related content.
 - Primary users: mosque admins who upload/manage backgrounds; display screens run unattended in mosques.
 - Super-admin panel manages all mosque accounts: list, edit, delete mosque records and settings.
+- Self-registration flow exists: "سجل مسجدك" page with a "بيانات الحساب" section for mosques to sign up themselves.
 - Offline resilience is critical: screens must keep showing content during internet outages.
 - Prayer times display has two layouts: portrait table (name, adhan, iqamah columns) and landscape strip (six columns including sunrise/الشروق); Friday shows "الجمعة" instead of "الظهر".
-- Post-prayer adhkar (دعاء بعد الصلاة) screen is a full-screen image per orientation (shipped): default bundled images (portrait + landscape), each mosque can upload replacements from its account settings.
+- Post-prayer adhkar screen is a full-screen image per orientation (shipped): default bundled images (portrait + landscape), each mosque can upload replacements from its account settings.
 - No Ramadan-specific features yet; only Hijri date shows the month name automatically. Ramadan features (imsak/suhour alerts, Ramadan mode, decorations, tarawih times, countdown) discussed — interest confirmed, scope undecided.
-- Email field in mosque account forms should carry a helper note confirming the email will be used for password recovery — planned for admin create/edit mosque forms (see Open questions re: confirmation field option).
 
 ## Brand personality & voice
 
@@ -23,34 +23,34 @@
 - Shipped font scaling: main clock/time ×1.5; Hijri + Gregorian dates ×1.4; full prayer-times table ×1.4 in portrait with reduced row spacing so it fits.
 - Shipped fonts: Amiri Quran (أميري القرآني) and Baloo Bhaijaan registered in settings font pickers; Amiri is default for main-display components.
 - Shipped: ad color default is dark yellow/ذهبي داكن (title + text).
-- Shipped: logo + menu group moved inside the clock display area so they rotate with clock content on rotated screens. In portrait, logo/menu button ordered horizontally in actual coordinates so, after rotation, the menu button appears below the logo aligned with the text direction; rotation direction confirmed good. Menu opens from the same text-aligned position.
+- Shipped: logo + menu group moved inside the clock display area so they rotate with clock content on rotated screens. In portrait, logo/menu button ordered horizontally in actual coordinates so, after rotation, the menu button appears below the logo aligned with the text direction. Menu opens from the same text-aligned position.
 - Menu items: الإعدادات، ملء الشاشة، ضبط الوقت، العودة للرئيسية. Logo/menu clicks don't count as double-tap; outside-click close preserved.
 - Adhkar image shown full-screen preserving aspect ratio; auto-fallback to default image on load failure — never blank/error.
 - Settings has "صور أذكار ما بعد الصلاة" section: separate preview + replace per orientation; no delete/reset — new upload replaces previous; default as fallback.
 - Next-prayer highlighting (shipped): highlight the next prayer, configurable color ("لون تمييز الصلاة التالية", default light gold/ذهبي فاتح) plus light row/column highlight. Color+background only — user explicitly declined animations.
 - Sunrise (الشروق) iqamah delay field hidden/locked in "تأخير الإقامة" settings (fixed at 0).
 - Mosque account cards in admin panel show name, email, city, creation date; Edit/Delete with confirmation dialog naming the mosque; admin UI responsive.
-- Planned email-field note: small, light-colored helper text under the email input in admin create/edit mosque forms — subtle, non-intrusive style.
+- Email helper note (in progress): small, light-colored, subtle sentence under the email input, unified wording in both locations — admin mosque create/edit forms and the "بيانات الحساب" section of the self-registration page "سجل مسجدك". Wording conveys the email is used for password recovery and login credentials delivery.
 
 ## Decisions, constraints & rationale
 
-- **Prayer time rounding (shipped):** app rounds seconds UP to the nearest minute in the single shared `formatTime` function — matches reference sites (e.g. 12:18:47 → 12:19). Covers both layouts, countdown, current-prayer screen. Fajr/sunrise unchanged. User asked to monitor next day; if any per-prayer discrepancy remains, will adjust rounding based on reported figures.
-- **Forced defaults "apply once" (shipped):** Amiri font and dark-yellow ad color applied to ALL existing mosques on first run after the update (per-mosque flag), after which user-selected fonts/colors are respected. Flag must be read from raw saved settings before merge (merge populates flags from defaults, which previously prevented the rule from firing — fixed). New mosques start with these specs automatically.
-- Sunrise is not a prayer — it marks the end of Fajr (user-stated). Default sunrise iqamah delay 0 minutes; forced rule keeps sunrise delay at 0 (same merge mechanism).
+- **Prayer time rounding (shipped):** app rounds seconds UP to the nearest minute in the single shared `formatTime` function — matches reference sites (e.g. 12:18:47 → 12:19). Covers both layouts, countdown, current-prayer screen. Fajr/sunrise unchanged. Monitor next day; tune rounding if a per-prayer discrepancy is reported.
+- **Forced defaults "apply once" (shipped):** Amiri font and dark-yellow ad color applied to ALL existing mosques on first run after the update (per-mosque flag), after which user-selected fonts/colors are respected. Flag must be read from raw saved settings before merge (merge previously prevented the rule from firing — fixed). New mosques start with these specs automatically.
+- Sunrise is not a prayer — it marks the end of Fajr (user-stated). Default sunrise iqamah delay 0 minutes; forced rule keeps it at 0 (same merge mechanism).
 - Adhkar-image feature (shipped): text edit box hidden from settings; text preserved internally (merge, no data loss); images only (video rejected), 5 MB cap, local cached copy after upload for offline use, bundled default as permanent fallback, screen auto-updates after save.
 - Settings merge mechanism gives existing mosques new defaults without losing saved settings.
 - Next-prayer highlight rules (user-confirmed): sunrise always skipped; uses device time (offline-capable); window = iqamah time + configured prayer duration; no calculation → normal render, no error.
 - Backend: Firebase Storage for uploads; Supabase available as alternative (unconfirmed migration). Mosque data in Firebase currently.
-- Admin-only permissions enforced at database rule level; changing mosque login (email/password) requires secure server-side step. Keep authentication requirements and references to secure storage.
+- Admin-only permissions enforced at database rule level; changing mosque login (email/password) requires a secure server-side step. Keep authentication requirements and references to secure storage.
 - Deleting a mosque removes record, display settings, uploaded backgrounds, and revokes login access.
 - Known background-caching bug: local copy saved only after successful online load; fails if internet drops first. Workaround (two default backgrounds) not fully implemented. Background identity keyed by filename only — stale local copies persist when image content changes.
 - Tarawih times not computable automatically — would need per-mosque manual entry.
-- Password-recovery note rationale: since mosque login email is the recovery channel, typos at creation would lock the mosque out; hence the confirmation sentence under email inputs.
+- Email-note rationale: mosque login email is the recovery channel; typos at creation/registration would lock the mosque out — hence the confirmation sentence in both forms.
 
 ## Open questions & assumptions
 
-- Prayer-time rounding: verify against reference site next day; if discrepancy remains for a specific prayer, user reports both figures and rounding is tuned.
-- Email helper note: text-only sentence, or additionally a "re-enter email" confirmation field that must match before creating the mosque? Awaiting user's choice.
+- Prayer-time rounding: verify against reference site next day; tune if a specific prayer still differs (user reports both figures).
+- Email helper note: user chose two locations (admin form + self-registration); confirm exact wording is acceptable or provide revised text.
 - Keep Firebase or migrate to Supabase (storage and auth)?
 - Which settings can admin edit: name/location only, or also login email, password, display settings?
 - Deletion: remove immediately or archive for restoration?
