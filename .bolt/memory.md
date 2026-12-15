@@ -29,12 +29,12 @@
 - Settings has "صور أذكار ما بعد الصلاة" section: separate preview + replace per orientation; no delete/reset — new upload replaces previous; default as fallback.
 - Next-prayer highlighting (shipped): highlight the next prayer, configurable color ("لون تمييز الصلاة التالية", default light gold/ذهبي فاتح) plus light row/column highlight. Color+background only — user explicitly declined animations.
 - Sunrise (الشروق) iqamah delay field hidden/locked in "تأخير الإقامة" settings (fixed at 0).
+- Shipped email helper note: small, light-colored, subtle sentence under the email input, unified wording in both locations — admin mosque create form and the "بيانات الحساب" section of "سجل مسجدك". Conveys the email is used for password recovery. Wording: "تأكد من صحة البريد الإلكتروني — سيُستخدم لاسترجاع كلمة المرور."
 - Mosque account cards in admin panel show name, email, city, creation date; Edit/Delete with confirmation dialog naming the mosque; admin UI responsive.
-- Email helper note (in progress): small, light-colored, subtle sentence under the email input, unified wording in both locations — admin mosque create/edit forms and the "بيانات الحساب" section of the self-registration page "سجل مسجدك". Wording conveys the email is used for password recovery and login credentials delivery.
 
 ## Decisions, constraints & rationale
 
-- **Prayer time rounding (shipped):** app rounds seconds UP to the nearest minute in the single shared `formatTime` function — matches reference sites (e.g. 12:18:47 → 12:19). Covers both layouts, countdown, current-prayer screen. Fajr/sunrise unchanged. Monitor next day; tune rounding if a per-prayer discrepancy is reported.
+- **Prayer time rounding (shipped):** app rounds seconds UP to the nearest minute in the single shared `formatTime` function — matches reference sites (e.g. 12:18:47 → 12:19). Covers both layouts, countdown, current-prayer screen. Fajr/sunrise unchanged. Monitor next day; tune if a per-prayer discrepancy is reported.
 - **Forced defaults "apply once" (shipped):** Amiri font and dark-yellow ad color applied to ALL existing mosques on first run after the update (per-mosque flag), after which user-selected fonts/colors are respected. Flag must be read from raw saved settings before merge (merge previously prevented the rule from firing — fixed). New mosques start with these specs automatically.
 - Sunrise is not a prayer — it marks the end of Fajr (user-stated). Default sunrise iqamah delay 0 minutes; forced rule keeps it at 0 (same merge mechanism).
 - Adhkar-image feature (shipped): text edit box hidden from settings; text preserved internally (merge, no data loss); images only (video rejected), 5 MB cap, local cached copy after upload for offline use, bundled default as permanent fallback, screen auto-updates after save.
@@ -50,7 +50,6 @@
 ## Open questions & assumptions
 
 - Prayer-time rounding: verify against reference site next day; tune if a specific prayer still differs (user reports both figures).
-- Email helper note: user chose two locations (admin form + self-registration); confirm exact wording is acceptable or provide revised text.
 - Keep Firebase or migrate to Supabase (storage and auth)?
 - Which settings can admin edit: name/location only, or also login email, password, display settings?
 - Deletion: remove immediately or archive for restoration?
