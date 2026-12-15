@@ -22,7 +22,7 @@
 - Shipped font scaling: main clock/time ×1.5; Hijri + Gregorian dates ×1.4; full prayer-times table ×1.4 in portrait with reduced row spacing so it fits.
 - Shipped fonts: Amiri Quran (أميري القرآني) and Baloo Bhaijaan registered in settings font pickers; Amiri is default for main-display components.
 - Shipped: ad color default is dark yellow/ذهبي داكن (title + text).
-- Shipped: logo + menu group moved inside the clock display area so they rotate with clock content on rotated screens. In portrait, logo/menu button ordered horizontally in actual coordinates so, after rotation, the menu button appears below the logo aligned with the text direction (fixed after user feedback); rotation direction confirmed good. Menu opens from the same text-aligned position.
+- Shipped: logo + menu group moved inside the clock display area so they rotate with clock content on rotated screens. In portrait, logo/menu button ordered horizontally in actual coordinates so, after rotation, the menu button appears below the logo aligned with the text direction; rotation direction confirmed good. Menu opens from the same text-aligned position.
 - Menu items: الإعدادات، ملء الشاشة، ضبط الوقت، العودة للرئيسية. Logo/menu clicks don't count as double-tap; outside-click close preserved.
 - Adhkar image shown full-screen preserving aspect ratio; auto-fallback to default image on load failure — never blank/error.
 - Settings has "صور أذكار ما بعد الصلاة" section: separate preview + replace per orientation; no delete/reset — new upload replaces previous; default as fallback.
@@ -32,7 +32,7 @@
 
 ## Decisions, constraints & rationale
 
-- **Prayer time display rounding (diagnosed, fix pending):** one-minute discrepancy vs a reference site (05:32 06:53 12:19 3:23 5:44 7:14) for Dhuhr/Asr/Maghrib/Isha only. Cause: app computes astronomically to the second but **truncates seconds at display**, while the reference site rounds (likely up/nearest). Fajr/sunrise matched because their seconds were small. Fix = change the single shared time-formatting function (covers times table, countdown, current-prayer screen). User asked for the cause; fix planned for build mode, **awaiting user choice: round up vs round to nearest minute**.
+- **Prayer time rounding (shipped):** app rounds seconds UP to the nearest minute in the single shared `formatTime` function — matches reference sites (e.g. 12:18:47 → 12:19). Covers both layouts, countdown, current-prayer screen. Fajr/sunrise unchanged. User asked to monitor next day; if any per-prayer discrepancy remains, will adjust rounding based on reported figures.
 - **Forced defaults "apply once" (shipped):** Amiri font and dark-yellow ad color applied to ALL existing mosques on first run after the update (per-mosque flag), after which user-selected fonts/colors are respected. Flag must be read from raw saved settings before merge (merge populates flags from defaults, which previously prevented the rule from firing — fixed). New mosques start with these specs automatically.
 - Sunrise is not a prayer — it marks the end of Fajr (user-stated). Default sunrise iqamah delay 0 minutes; forced rule keeps sunrise delay at 0 (same merge mechanism).
 - Adhkar-image feature (shipped): text edit box hidden from settings; text preserved internally (merge, no data loss); images only (video rejected), 5 MB cap, local cached copy after upload for offline use, bundled default as permanent fallback, screen auto-updates after save.
@@ -46,7 +46,7 @@
 
 ## Open questions & assumptions
 
-- **Pending decision:** for prayer-time display, round seconds up or to nearest minute (to match reference sites)?
+- Prayer-time rounding: verify against reference site next day; if discrepancy remains for a specific prayer, user reports both figures and rounding is tuned.
 - Keep Firebase or migrate to Supabase (storage and auth)?
 - Which settings can admin edit: name/location only, or also login email, password, display settings?
 - Deletion: remove immediately or archive for restoration?
