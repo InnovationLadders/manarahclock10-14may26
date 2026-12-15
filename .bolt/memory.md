@@ -29,15 +29,14 @@
 - Settings has "صور أذكار ما بعد الصلاة" section: separate preview + replace per orientation; no delete/reset — new upload replaces previous; default as fallback.
 - Next-prayer highlighting (shipped): highlight the next prayer, configurable color ("لون تمييز الصلاة التالية", default light gold/ذهبي فاتح) plus light row/column highlight. Color+background only — user explicitly declined animations.
 - Sunrise (الشروق) iqamah delay field hidden/locked in "تأخير الإقامة" settings (fixed at 0).
-- Shipped email helper note: small, light-colored, subtle sentence under the email input, unified wording in both locations — admin mosque create form and the "بيانات الحساب" section of "سجل مسجدك". Wording: "تأكد من صحة البريد الإلكتروني — سيُستخدم لاسترجاع كلمة المرور."
+- Shipped email helper note: small, light-colored, subtle sentence under the email input, unified wording in admin mosque create form and "بيانات الحساب" of "سجل مسجدك": "تأكد من صحة البريد الإلكتروني — سيُستخدم لاسترجاع كلمة المرور."
 - Mosque account cards in admin panel show name, email, city, creation date; Edit/Delete with confirmation dialog naming the mosque; admin UI responsive.
 
 ## Decisions, constraints & rationale
 
-- **Prayer-time rounding (shipped):** app rounds seconds UP to the nearest minute in the single shared `formatTime` function — matches reference sites for cases with nonzero seconds. Covers both layouts, countdown, current-prayer screen. Fajr/sunrise unchanged.
-- **One-minute discrepancy root cause (diagnosed):** library-computed prayer times end in exactly :00 seconds, so rounding was not the issue. The reference site (Saudi pattern, likely Jeddah / Umm al-Qura method, Dec 15) adds a deliberate +1 minute safety margin to Dhuhr, Asr, Maghrib, and Isha only, leaving Fajr and Sunrise as computed. Difference is intentional site behavior, not a calculation or rounding bug.
-- Two options offered to user for the +1 minute: (1) automatic +1 on Dhuhr/Asr/Maghrib/Isha for all mosques via the "apply once" forced-defaults mechanism, with manual override per mosque afterward; (2) keep pure astronomical times, mosques adjust manually via existing "تعديل الأوقات" settings. Awaiting user choice; to be implemented on next build.
-- **Forced defaults "apply once" (shipped):** Amiri font and dark-yellow ad color applied to ALL existing mosques on first run after the update (per-mosque flag), after which user selections are respected. Flag must be read from raw saved settings before merge (fixed). New mosques start with these specs automatically.
+- **Prayer-time rounding (shipped):** app rounds seconds UP to the nearest minute in the single shared `formatTime` function. Covers both layouts, countdown, current-prayer screen. Fajr/sunrise unchanged.
+- **+1 minute safety margin (DECIDED & SHIPPED):** user chose option 1 — automatic +1 minute added to Dhuhr, Asr, Maghrib, and Isha for ALL mosques (current and new) via a new "apply once" forced-defaults flag, matching the reference site (Saudi/Umm al-Qura pattern). Fajr and Sunrise remain as computed. After one-time application, per-mosque manual overrides via "تعديل الأوقات" are respected and the minute is not re-imposed. Applied through the same safe merge mechanism (no settings loss). Implemented and build succeeded.
+- **Forced defaults "apply once" (shipped):** Amiri font, dark-yellow ad color, and the +1 minute margin are applied to ALL existing mosques on first run after the update (per-mosque flags), after which user selections are respected. Flags must be read from raw saved settings before merge (fixed). New mosques start with these specs automatically.
 - Sunrise is not a prayer — it marks the end of Fajr (user-stated). Default sunrise iqamah delay 0 minutes; forced rule keeps it at 0 (same merge mechanism).
 - Adhkar-image feature (shipped): text edit box hidden from settings; text preserved internally (merge, no data loss); images only (video rejected), 5 MB cap, local cached copy after upload for offline use, bundled default as permanent fallback, screen auto-updates after save.
 - Settings merge mechanism gives existing mosques new defaults without losing saved settings.
@@ -51,7 +50,7 @@
 
 ## Open questions & assumptions
 
-- Prayer +1 minute: which option — auto-add to Dhuhr/Asr/Maghrib/Isha (option 1) or pure astronomical times with manual per-mosque adjustment (option 2)? Verify against reference site across seasons/dates after deciding.
+- Verify the +1 minute margin against the reference site across seasons/dates (next check: user compares today's times; if any prayer differs, user sends both sides' numbers for adjustment).
 - Keep Firebase or migrate to Supabase (storage and auth)?
 - Which settings can admin edit: name/location only, or also login email, password, display settings?
 - Deletion: remove immediately or archive for restoration?
