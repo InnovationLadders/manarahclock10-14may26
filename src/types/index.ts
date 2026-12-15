@@ -150,6 +150,7 @@ export interface Settings {
   oneTimeDefaultsApplied?: {
     amiriFont?: boolean;
     darkYellowAds?: boolean;
+    safetyMinute?: boolean;
   };
   fridaySettings: {
     enabled: boolean;

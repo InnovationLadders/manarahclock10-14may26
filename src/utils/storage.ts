@@ -184,7 +184,7 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   enablePostPrayerDhikrScreen: true,
   postPrayerDhikrDuration: 5,
-  oneTimeDefaultsApplied: { amiriFont: true, darkYellowAds: true },
+  oneTimeDefaultsApplied: { amiriFont: true, darkYellowAds: true, safetyMinute: true },
   postPrayerDhikrText: `أستغفر الله (3) مرات.
 اللهم أنت السلام، ومنكَ السلام، تباركتَ يا ذا الجلالِ والإكرام.
 لا إله إلا الله وحده لا شريك له، له الملك، وله الحمد، وهو على كل شيء قدير.
@@ -223,11 +223,12 @@ const deepMerge = (target: any, source: any): any => {
   return result;
 };
 
-// قواعد تُطبّق مرة واحدة على المساجد الحالية: خط أميري والأصفر الغامق للإعلانات
+// قواعد تُطبّق مرة واحدة على المساجد الحالية: خط أميري، الأصفر الغامق للإعلانات،
+// والدقيقة الاحتياطية على أوقات الظهر والعصر والمغرب والعشاء
 // تُقرأ العلامة من الإعدادات المحفوظة (قبل الدمج مع الافتراضيات) حتى لا تُعبّأ من الافتراضيات
 const applyOneTimeDefaults = (s: Settings, raw: any): Settings => {
   const flags = raw?.oneTimeDefaultsApplied ?? {};
-  if (flags.amiriFont && flags.darkYellowAds) return s;
+  if (flags.amiriFont && flags.darkYellowAds && flags.safetyMinute) return s;
 
   const result: Settings = { ...s };
   if (!flags.amiriFont) {
@@ -252,7 +253,17 @@ const applyOneTimeDefaults = (s: Settings, raw: any): Settings => {
       announcementsText: '#b8860b',
     };
   }
-  result.oneTimeDefaultsApplied = { amiriFont: true, darkYellowAds: true };
+  if (!flags.safetyMinute) {
+    // الدقيقة الاحتياطية: +1 دقيقة على أوقات الظهر والعصر والمغرب والعشاء (الفجر والشروق كما هما)
+    result.prayerTimeAdjustments = {
+      ...result.prayerTimeAdjustments,
+      dhuhr: result.prayerTimeAdjustments.dhuhr + 1,
+      asr: result.prayerTimeAdjustments.asr + 1,
+      maghrib: result.prayerTimeAdjustments.maghrib + 1,
+      isha: result.prayerTimeAdjustments.isha + 1,
+    };
+  }
+  result.oneTimeDefaultsApplied = { amiriFont: true, darkYellowAds: true, safetyMinute: true };
   return result;
 };
 
