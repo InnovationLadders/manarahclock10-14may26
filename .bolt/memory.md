@@ -18,10 +18,10 @@
 ## Visual design & UX direction
 
 - Supports portrait (عمودية) and landscape (أفقية) orientations; default assets exist for each, including default post-prayer adhkar images.
-- Default screen type is now "مواقيت" (prayer times), not "دعوية"; default orientation is now portrait (طولي), not landscape. Applies to mosques without saved choices; explicit user selections are preserved.
-- Prayer-times screen font scaling (planned/approved): main clock/time ×1.5; Hijri + Gregorian dates ×1.4 (both orientations); prayer/adhan/iqamah times ×1.4 in portrait table with reduced row spacing so the table still fits.
-- New fonts to add (planned): Amiri Quran (أميري القرآني) and Baloo Bhaijaan — registered in the app and available in settings font pickers alongside existing fonts.
-- Persistent menu button planned in top-left corner (always visible, not hover-dependent); opens menu: الإعدادات، ملء الشاشة، تغيير الوقت، plus a home/return button. Closes on outside click or selection. Coexists with existing hover-revealed controls; nothing removed.
+- Shipped: default screen type is "مواقيت" and default orientation is portrait (طولي); applies to mosques without saved choices; explicit selections preserved.
+- Shipped font scaling: main clock/time ×1.5; Hijri + Gregorian dates ×1.4 (both orientations); full prayer-times table (names, adhan, iqamah, headers) ×1.4 in portrait with reduced row spacing so the table fits.
+- Shipped: Amiri Quran (أميري القرآني) and Baloo Bhaijaan fonts registered and available in settings font pickers.
+- Shipped: persistent menu button in top-left corner replaces the old hover-revealed controls entirely (old buttons removed). Menu: الإعدادات، ملء الشاشة، ضبط الوقت، والعودة للرئيسية. Closes on outside click or selection.
 - Adhkar image shown full-screen preserving aspect ratio, no distortion/cropping; auto-fallback to default image if custom image fails to load — never a blank/error screen.
 - Settings has a "صور أذكار ما بعد الصلاة" section (shipped): separate preview and replace button per orientation; no delete/reset button — new upload replaces the previous image, default remains as fallback. Kept separate from general background settings.
 - Next-prayer highlighting (shipped): highlight the **next** prayer, not the current one. Distinct configurable color ("لون تمييز الصلاة التالية", default light gold/ذهبي فاتح) plus light row background (portrait) / column highlight (landscape). Color+background only — user explicitly declined animations.
