@@ -22,16 +22,17 @@
 - Shipped font scaling: main clock/time ×1.5; Hijri + Gregorian dates ×1.4; full prayer-times table ×1.4 in portrait with reduced row spacing so it fits.
 - Shipped fonts: Amiri Quran (أميري القرآني) and Baloo Bhaijaan registered in settings font pickers; Amiri is default for main-display components.
 - Shipped: ad color default is dark yellow/ذهبي داكن (title + text).
-- Shipped (latest): logo + menu group moved **inside the clock display area** so they rotate with clock content on rotated screens (no longer fixed to the physical screen corner); menu button sits below the logo, menu opens with same rotation. Menu items: الإعدادات، ملء الشاشة، ضبط الوقت، العودة للرئيسية. Logo/menu clicks don't count as double-tap (no conflict); outside-click close preserved.
+- Shipped: logo + menu group moved inside the clock display area so they rotate with clock content on rotated screens. In portrait, logo/menu button ordered horizontally in actual coordinates so, after rotation, the menu button appears **below the logo aligned with the text direction** (fixed after user feedback that portrait placement was unsuitable); rotation direction confirmed good. Menu opens from the same text-aligned position.
+- Menu items: الإعدادات، ملء الشاشة، ضبط الوقت، العودة للرئيسية. Logo/menu clicks don't count as double-tap; outside-click close preserved.
 - Adhkar image shown full-screen preserving aspect ratio; auto-fallback to default image on load failure — never blank/error.
 - Settings has "صور أذكار ما بعد الصلاة" section: separate preview + replace per orientation; no delete/reset — new upload replaces previous; default as fallback.
-- Next-prayer highlighting (shipped): highlight the **next** prayer, distinct configurable color ("لون تمييز الصلاة التالية", default light gold/ذهبي فاتح) plus light row/column highlight. Color+background only — user explicitly declined animations.
+- Next-prayer highlighting (shipped): highlight the next prayer, configurable color ("لون تمييز الصلاة التالية", default light gold/ذهبي فاتح) plus light row/column highlight. Color+background only — user explicitly declined animations.
 - Sunrise (الشروق) iqamah delay field hidden/locked in "تأخير الإقامة" settings (fixed at 0).
 - Mosque account cards in admin panel show name, email, city, creation date; Edit/Delete with confirmation dialog naming the mosque; admin UI responsive.
 
 ## Decisions, constraints & rationale
 
-- **Forced defaults revised to "apply once" (shipped, latest):** Amiri font and dark-yellow ad color are applied to ALL existing mosques on first run after the update (per-mosque flag), after which user-selected fonts/colors are respected. Implemented in the settings merge layer; the flag must be read from **raw saved settings before merge** (merge populates flags from defaults, which previously prevented the rule from ever firing — fixed). New mosques start with these specs automatically. No other saved data lost.
+- **Forced defaults "apply once" (shipped):** Amiri font and dark-yellow ad color applied to ALL existing mosques on first run after the update (per-mosque flag), after which user-selected fonts/colors are respected. Flag must be read from raw saved settings before merge (merge populates flags from defaults, which previously prevented the rule from firing — fixed). New mosques start with these specs automatically.
 - Sunrise is not a prayer — it marks the end of Fajr (user-stated). Default sunrise iqamah delay 10→0 minutes; forced rule keeps sunrise delay at 0 (same merge mechanism).
 - Adhkar-image feature (shipped): text edit box hidden from settings; text preserved internally (merge, no data loss); images only (video rejected), 5 MB cap, local cached copy after upload for offline use, bundled default as permanent fallback, screen auto-updates after save.
 - Settings merge mechanism gives existing mosques new defaults without losing saved settings.
@@ -52,3 +53,4 @@
 - Ramadan: which features matter most? Auto-activate by Hijri month or manual toggle? Fixed or varying tarawih time?
 - Font scaling ×1.4–1.5 assumes content still fits on typical mosque screens; verify on short/small portrait displays.
 - Amiri legibility at distance on mosque screens; verify readability in situ.
+- Awaiting user confirmation whether portrait logo/menu left-right order is correct; assistant offered to swap if mirrored.
