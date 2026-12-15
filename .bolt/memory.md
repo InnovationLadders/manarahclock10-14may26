@@ -9,6 +9,7 @@
 - Prayer times display has two layouts: portrait table (name, adhan, iqamah columns) and landscape strip (six columns including sunrise/الشروق); Friday shows "الجمعة" instead of "الظهر".
 - Post-prayer adhkar (دعاء بعد الصلاة) screen is a full-screen image per orientation (shipped): default bundled images (portrait + landscape), each mosque can upload replacements from its account settings.
 - No Ramadan-specific features yet; only Hijri date shows the month name automatically. Ramadan features (imsak/suhour alerts, Ramadan mode, decorations, tarawih times, countdown) discussed — interest confirmed, scope undecided.
+- Email field in mosque account forms should carry a helper note confirming the email will be used for password recovery — planned for admin create/edit mosque forms (see Open questions re: confirmation field option).
 
 ## Brand personality & voice
 
@@ -29,6 +30,7 @@
 - Next-prayer highlighting (shipped): highlight the next prayer, configurable color ("لون تمييز الصلاة التالية", default light gold/ذهبي فاتح) plus light row/column highlight. Color+background only — user explicitly declined animations.
 - Sunrise (الشروق) iqamah delay field hidden/locked in "تأخير الإقامة" settings (fixed at 0).
 - Mosque account cards in admin panel show name, email, city, creation date; Edit/Delete with confirmation dialog naming the mosque; admin UI responsive.
+- Planned email-field note: small, light-colored helper text under the email input in admin create/edit mosque forms — subtle, non-intrusive style.
 
 ## Decisions, constraints & rationale
 
@@ -43,10 +45,12 @@
 - Deleting a mosque removes record, display settings, uploaded backgrounds, and revokes login access.
 - Known background-caching bug: local copy saved only after successful online load; fails if internet drops first. Workaround (two default backgrounds) not fully implemented. Background identity keyed by filename only — stale local copies persist when image content changes.
 - Tarawih times not computable automatically — would need per-mosque manual entry.
+- Password-recovery note rationale: since mosque login email is the recovery channel, typos at creation would lock the mosque out; hence the confirmation sentence under email inputs.
 
 ## Open questions & assumptions
 
 - Prayer-time rounding: verify against reference site next day; if discrepancy remains for a specific prayer, user reports both figures and rounding is tuned.
+- Email helper note: text-only sentence, or additionally a "re-enter email" confirmation field that must match before creating the mosque? Awaiting user's choice.
 - Keep Firebase or migrate to Supabase (storage and auth)?
 - Which settings can admin edit: name/location only, or also login email, password, display settings?
 - Deletion: remove immediately or archive for restoration?
