@@ -224,6 +224,9 @@ export const getNextPrayerHighlight = (prayerTimes: PrayerTimes, settings: Setti
 };
 
 export const formatTime = (date: Date, timezone?: string): string => {
+  // تقريب الثواني للأعلى إلى أقرب دقيقة ليطابق العرض المواقع المعتمدة
+  // (12:18:47 تُعرض 12:19 بدل 12:18)
+  const rounded = new Date(Math.ceil(date.getTime() / 60000) * 60000);
   const options: Intl.DateTimeFormatOptions = {
     hour: '2-digit',
     minute: '2-digit',
@@ -232,7 +235,7 @@ export const formatTime = (date: Date, timezone?: string): string => {
   if (timezone) {
     options.timeZone = timezone;
   }
-  const timeString = date.toLocaleTimeString('en-US', options);
+  const timeString = rounded.toLocaleTimeString('en-US', options);
 
   return timeString.replace(/\s*(AM|PM)$/g, '');
 };
