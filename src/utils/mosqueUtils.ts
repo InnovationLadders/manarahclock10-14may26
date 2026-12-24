@@ -164,6 +164,7 @@ const fetchAndCacheMosques = async (): Promise<MosqueData[]> => {
           id: doc.id,
           mosqueName: data.mosqueName,
           email: data.email || 'غير محدد',
+          phone: data.phone,
           madhab: data.madhab || 'Shafi',
           imageUrl: data.imageUrl,
           location: {

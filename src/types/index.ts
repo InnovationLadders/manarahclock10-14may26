@@ -164,6 +164,7 @@ export interface MosqueData {
   id: string;
   mosqueName: string;
   email: string;
+  phone?: string;
   madhab: string;
   imageUrl?: string;
   location: {

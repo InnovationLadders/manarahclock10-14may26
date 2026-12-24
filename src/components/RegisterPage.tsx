@@ -25,6 +25,7 @@ const RegisterPage: React.FC = () => {
   const [activationCode, setActivationCode] = useState('');
   const [activated, setActivated] = useState(false);
   const [mosqueName, setMosqueName] = useState('');
+  const [phone, setPhone] = useState('');
   const [country, setCountry] = useState('المملكة العربية السعودية');
   const [city, setCity] = useState('');
   const [latitude, setLatitude] = useState(24.7136);
@@ -65,6 +66,11 @@ const RegisterPage: React.FC = () => {
       setError('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
       return;
     }
+    const trimmedPhone = phone.trim();
+    if (!trimmedPhone || !/^\+?[0-9\s-]{8,15}$/.test(trimmedPhone)) {
+      setError('يرجى إدخال رقم جوال صحيح');
+      return;
+    }
     const code = activationCode.trim().toUpperCase();
     setLoading(true);
     try {
@@ -91,6 +97,7 @@ const RegisterPage: React.FC = () => {
         mosqueName: mosqueName || 'مسجد',
         location: { latitude, longitude, city, country },
         email,
+        phone: trimmedPhone,
         displayMode,
         screenType,
         calculationMethod: calcMethod,
@@ -315,6 +322,19 @@ const RegisterPage: React.FC = () => {
                   className={inputClass}
                   placeholder="مسجد الهدى"
                 />
+              </div>
+
+              <div>
+                <label className={labelClass}>رقم الجوال</label>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className={inputClass}
+                  placeholder="05xxxxxxxx"
+                  dir="ltr"
+                />
+                <p className="text-white/40 text-xs mt-2">للتواصل معكم خلال فترة التجربة.</p>
               </div>
 
               <div>

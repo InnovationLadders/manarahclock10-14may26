@@ -21,7 +21,8 @@ import {
   Pencil,
   Eye,
   EyeOff,
-  Trash2
+  Trash2,
+  Phone
 } from 'lucide-react';
 import { collection, addDoc, getDocs, updateDoc, doc, serverTimestamp, query, orderBy } from 'firebase/firestore';
 import { db } from '../firebase';
@@ -758,6 +759,10 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ user, onLogout, onBack }) => {
                           <p className="flex items-center gap-2">
                             <Mail className="w-3 h-3" />
                             {mosque.email}
+                          </p>
+                          <p className="flex items-center gap-2" dir="ltr" style={{ textAlign: 'right' }}>
+                            <Phone className="w-3 h-3 shrink-0" />
+                            <span>{mosque.phone || 'غير مسجل'}</span>
                           </p>
                           <p className="flex items-center gap-2">
                             <MapPin className="w-3 h-3" />
