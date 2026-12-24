@@ -85,6 +85,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ user, onLogout, onBack }) => {
     email: '',
     password: '',
     mosqueName: '',
+    phone: '',
     city: '',
     country: 'المملكة العربية السعودية',
     latitude: 24.7136,
@@ -233,6 +234,11 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ user, onLogout, onBack }) => {
     setSuccessMessage('');
 
     try {
+      const trimmedPhone = newMosque.phone.trim();
+      if (!/^\+?[0-9\s-]{8,15}$/.test(trimmedPhone)) {
+        setErrorMessage('يرجى إدخال رقم جوال صحيح');
+        return;
+      }
       await createMosqueUser(
         newMosque.email,
         newMosque.password,
@@ -242,7 +248,8 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ user, onLogout, onBack }) => {
           longitude: newMosque.longitude,
           city: newMosque.city,
           country: newMosque.country
-        }
+        },
+        trimmedPhone
       );
 
       setSuccessMessage(`تم إنشاء حساب المسجد "${newMosque.mosqueName}" بنجاح!`);
@@ -254,6 +261,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ user, onLogout, onBack }) => {
         email: '',
         password: '',
         mosqueName: '',
+        phone: '',
         city: defaultCities.length > 0 ? defaultCities[0].name : '',
         country: 'المملكة العربية السعودية',
         latitude: defaultCities.length > 0 ? defaultCities[0].latitude : 24.7136,
@@ -533,6 +541,24 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ user, onLogout, onBack }) => {
                         onChange={(e) => setNewMosque({ ...newMosque, mosqueName: e.target.value })}
                         className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent"
                         placeholder="مسجد النور"
+                        required
+                        disabled={creating}
+                      />
+                    </div>
+
+                    {/* رقم الجوال */}
+                    <div>
+                      <label className="block text-white/90 text-sm font-medium mb-2">
+                        <Phone className="w-4 h-4 inline mr-2" />
+                        رقم الجوال
+                      </label>
+                      <input
+                        type="tel"
+                        value={newMosque.phone}
+                        onChange={(e) => setNewMosque({ ...newMosque, phone: e.target.value })}
+                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent"
+                        placeholder="05xxxxxxxx"
+                        dir="ltr"
                         required
                         disabled={creating}
                       />

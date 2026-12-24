@@ -530,7 +530,8 @@ export const createMosqueUser = async (
   email: string, 
   password: string, 
   mosqueName: string, 
-  location: { latitude: number; longitude: number; city: string; country: string }
+  location: { latitude: number; longitude: number; city: string; country: string },
+  phone?: string
 ): Promise<void> => {
   try {
     console.log('🔄 إنشاء حساب مسجد جديد:', { email, mosqueName, location });
@@ -547,6 +548,7 @@ export const createMosqueUser = async (
       mosqueName,
       location,
       email,
+      ...(phone ? { phone } : {}),
       madhab: 'Shafi',
       createdAt: new Date(),
       isActive: true
