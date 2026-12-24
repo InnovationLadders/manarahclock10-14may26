@@ -20,8 +20,8 @@ const RegisterPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const [displayMode, setDisplayMode] = useState<'landscape' | 'portrait'>('landscape');
-  const [screenType, setScreenType] = useState<'prayerTimes' | 'dawahScreen'>('dawahScreen');
+  const [displayMode, setDisplayMode] = useState<'landscape' | 'portrait'>('portrait');
+  const [screenType, setScreenType] = useState<'prayerTimes' | 'dawahScreen'>('prayerTimes');
   const [activationCode, setActivationCode] = useState('');
   const [activated, setActivated] = useState(false);
   const [mosqueName, setMosqueName] = useState('');
