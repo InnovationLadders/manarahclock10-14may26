@@ -11,6 +11,7 @@ import Login from './components/Login';
 import PrayerInProgressScreen from './components/PrayerInProgressScreen';
 import PostPrayerDhikrScreen from './components/PostPrayerDhikrScreen';
 import { usePWAUpdate } from './hooks/usePWAUpdate';
+import { useDeviceLandscape } from './hooks/useDeviceLandscape';
 import { checkAdminStatus } from './utils/adminUtils';
 import { Settings as SettingsIcon, Maximize, Minimize, Clock, AlertTriangle, X, Menu, Home } from 'lucide-react';
 import { detectClockReset, getSyncSource, recordDeviceTime } from './utils/timeCorrection';
@@ -143,6 +144,9 @@ const MainApp: React.FC = () => {
 
   // تحديد وضع العرض
   const isPortrait = settings.displayMode === 'portrait';
+  const deviceLandscape = useDeviceLandscape();
+  // الدوران مطلوب فقط عندما تكون شاشة الجهاز الفعلية أفقية (تلفزيون مثبت عمودياً)
+  const rotateForPortrait = isPortrait && deviceLandscape;
 
   useEffect(() => {
     // مراقبة حالة المصادقة
@@ -360,7 +364,6 @@ const MainApp: React.FC = () => {
   const getTVCanvasStyle = (): React.CSSProperties => {
     const vw = windowSize.w;
     const vh = windowSize.h;
-    const isDeviceLandscape = vw > vh;
 
     if (!isMobile) {
       // سطح المكتب: حاوية عادية تملأ الشاشة
@@ -369,8 +372,8 @@ const MainApp: React.FC = () => {
 
     if (isPortrait) {
       // شاشة المسجد رأسية (9:16)
-      if (!isDeviceLandscape) {
-        // جوال رأسي + مسجد رأسي: يملأ الشاشة بشكل طبيعي
+      if (!deviceLandscape) {
+        // جوال رأسي + مسجد رأسي: يملأ الشاشة بشكل طبيعي بدون دوران
         return { width: '100vw', height: '100vh' };
       } else {
         // جوال أفقي + مسجد رأسي: عرض شريط رأسي مُمركز
@@ -385,7 +388,7 @@ const MainApp: React.FC = () => {
       }
     } else {
       // شاشة المسجد أفقية (16:9)
-      if (isDeviceLandscape) {
+      if (deviceLandscape) {
         // جوال أفقي + مسجد أفقي: يملأ الشاشة بشكل طبيعي
         return { width: '100vw', height: '100vh' };
       } else {
@@ -409,7 +412,7 @@ const MainApp: React.FC = () => {
 
   // هل يحتاج الجهاز خلفية سوداء (letterbox)؟
   const needsLetterbox = isMobile && (
-    (isPortrait && windowSize.w > windowSize.h) ||
+    (rotateForPortrait && windowSize.w > windowSize.h) ||
     (!isPortrait && windowSize.w < windowSize.h)
   );
 
@@ -437,17 +440,17 @@ const MainApp: React.FC = () => {
           onClick={(e) => e.stopPropagation()}
           onDoubleClick={(e) => e.stopPropagation()}
         >
-          <div className={`flex items-center gap-2 ${isPortrait ? 'flex-row' : 'flex-col'}`}>
+          <div className={`flex items-center gap-2 ${rotateForPortrait ? 'flex-row' : 'flex-col'}`}>
             <img
               src="/logo_MANARAH_25.svg"
               alt="شعار منارة — افتح القائمة"
               onClick={() => setShowMenu((v) => !v)}
-              className={`w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 object-contain drop-shadow-2xl cursor-pointer ${isPortrait ? 'rotate-90' : ''}`}
+              className={`w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 object-contain drop-shadow-2xl cursor-pointer ${rotateForPortrait ? 'rotate-90' : ''}`}
               style={{ filter: 'drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))' }}
             />
             <button
               onClick={() => setShowMenu((v) => !v)}
-              className={`p-2.5 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300 ${isPortrait ? 'rotate-90' : ''}`}
+              className={`p-2.5 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300 ${rotateForPortrait ? 'rotate-90' : ''}`}
               title="القائمة"
             >
               <Menu className="w-5 h-5 text-white" />
@@ -455,7 +458,7 @@ const MainApp: React.FC = () => {
           </div>
 
           {showMenu && (
-            <div className={`absolute right-0 top-full mt-1 w-52 rounded-xl overflow-hidden border border-white/20 backdrop-blur-md bg-black/60 shadow-2xl ${isPortrait ? 'rotate-90 origin-top-right' : ''}`}>
+            <div className={`absolute right-0 top-full mt-1 w-52 rounded-xl overflow-hidden border border-white/20 backdrop-blur-md bg-black/60 shadow-2xl ${rotateForPortrait ? 'rotate-90 origin-top-right' : ''}`}>
               <button
                 onClick={() => { setShowMenu(false); handleSettingsClick(); }}
                 className="w-full flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 transition-colors text-sm"

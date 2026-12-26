@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { Settings } from '../types';
 import { getCachedDhikrImage } from '../utils/dhikrImageCache';
+import { useDeviceLandscape } from '../hooks/useDeviceLandscape';
 
 interface PostPrayerDhikrScreenProps {
   settings: Settings;
@@ -20,6 +21,8 @@ const PostPrayerDhikrScreen: React.FC<PostPrayerDhikrScreenProps> = ({
   onExit
 }) => {
   const isPortrait = settings.displayMode === 'portrait';
+  const deviceLandscape = useDeviceLandscape();
+  const rotateForPortrait = isPortrait && deviceLandscape;
   const orientation: 'portrait' | 'landscape' = isPortrait ? 'portrait' : 'landscape';
 
   const [displaySrc, setDisplaySrc] = useState<string>(DEFAULT_DHIKR_IMAGES[orientation]);
@@ -57,20 +60,20 @@ const PostPrayerDhikrScreen: React.FC<PostPrayerDhikrScreenProps> = ({
 
   return (
     <div className={`h-screen w-screen bg-black flex items-center justify-center relative overflow-hidden ${
-      isPortrait ? 'main-display-portrait' : ''
+      rotateForPortrait ? 'main-display-portrait' : ''
     }`}>
       {/* زر الخروج */}
       {onExit && (
         <button
           onClick={onExit}
           className={`fixed z-50 p-3 bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-300 ${
-            isPortrait
+            rotateForPortrait
               ? 'top-24 right-8 transform -rotate-90 origin-top-right'
               : 'top-4 right-4'
           }`}
           title="العودة للشاشة الرئيسية"
         >
-          <X className={`w-6 h-6 text-white ${isPortrait ? 'transform rotate-90' : ''}`} />
+          <X className={`w-6 h-6 text-white ${rotateForPortrait ? 'transform rotate-90' : ''}`} />
         </button>
       )}
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import { Settings } from '../types';
+import { useDeviceLandscape } from '../hooks/useDeviceLandscape';
 
 interface PrayerInProgressScreenProps {
   currentTime: Date;
@@ -14,23 +15,25 @@ const PrayerInProgressScreen: React.FC<PrayerInProgressScreenProps> = ({
   onExit
 }) => {
   const isPortrait = settings.displayMode === 'portrait';
+  const deviceLandscape = useDeviceLandscape();
+  const rotateForPortrait = isPortrait && deviceLandscape;
   
   return (
     <div className={`h-screen bg-black text-white flex flex-col items-center justify-center relative ${
-      isPortrait ? 'main-display-portrait' : ''
+      rotateForPortrait ? 'main-display-portrait' : ''
     }`}>
       {/* زر الخروج */}
       {onExit && (
         <button
           onClick={onExit}
           className={`fixed z-50 p-3 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full border border-white/30 transition-all duration-300 ${
-            isPortrait 
+            rotateForPortrait 
               ? 'top-24 right-8 transform -rotate-90 origin-top-right' 
               : 'top-4 right-4'
           }`}
           title="العودة للشاشة الرئيسية"
         >
-          <X className={`w-6 h-6 text-white ${isPortrait ? 'transform rotate-90' : ''}`} />
+          <X className={`w-6 h-6 text-white ${rotateForPortrait ? 'transform rotate-90' : ''}`} />
         </button>
       )}
 

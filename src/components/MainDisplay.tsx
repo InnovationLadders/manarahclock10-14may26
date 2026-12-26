@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useDeviceLandscape } from '../hooks/useDeviceLandscape';
 import { User } from 'firebase/auth';
 import { useCurrentTime } from '../hooks/useTime';
 import { getNextPrayer, formatCountdown, getHijriDate, getGregorianDate, formatCurrentTime } from '../utils/prayerCalculations';
@@ -28,6 +29,9 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
 
   const nextPrayer = prayerTimes ? getNextPrayer(prayerTimes, settings, isFriday) : null;
   const isPortrait = settings.displayMode === 'portrait';
+  const deviceLandscape = useDeviceLandscape();
+  // الدوران مطلوب فقط عندما تكون شاشة الجهاز الفعلية أفقية (تلفزيون مثبت عمودياً)
+  const rotateForPortrait = isPortrait && deviceLandscape;
 
   // الخلفية المختارة، وإن لم توجد فالافتراضية حسب اتجاه الشاشة
   const getCurrentBackground = () => {
@@ -190,7 +194,7 @@ const MainDisplay: React.FC<MainDisplayProps> = ({ user, mosqueFound = true, mos
   }
   return (
     <div className={`h-full flex flex-col text-white relative ${
-      isPortrait ? 'main-display-portrait' : ''
+      rotateForPortrait ? 'main-display-portrait' : ''
     }`}>
       {/* الخلفية — دائماً الخلفية المختارة */}
       {currentBackground && displayBgUrl && (
